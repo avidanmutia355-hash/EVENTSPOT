@@ -11,25 +11,7 @@
 </style>
 </head>
 <body>
-<section id="loginGate" class="login">
-  <div class="loginbox">
-    <div class="brand">EVENT<span>SPOT</span></div>
-    <p class="muted">Discover events. Join gaming rooms. Find your people.</p>
-    <h1>Welcome back</h1>
-    <p class="muted">Enter a display name and any valid email address.</p>
-    <form id="loginForm">
-      <label for="displayName">Display name</label>
-      <input id="displayName" maxlength="24" placeholder="Your name or gaming alias" required>
-      <label for="email">Email address</label>
-      <input id="email" type="email" autocomplete="email" placeholder="you@gmail.com" required>
-      <button type="submit" style="width:100%">Enter EVENTSPOT</button>
-    </form>
-    <p id="loginError" class="danger small" role="alert"></p>
-    <div class="notice">Demo account only. This does not send a verification email or sign in through Google, Yahoo, Apple or other providers. Your demo profile is saved on this device.</div>
-  </div>
-</section>
-
-<div id="app" class="hidden">
+<div id="app">
 <header class="top">
   <div><div class="brand">EVENT<span>SPOT</span></div><div class="muted small">Discover what's happening</div></div>
   <div class="row"><span id="hello" class="muted small"></span><button class="secondary" id="logoutBtn">Log out</button></div>
@@ -97,7 +79,24 @@
   <div class="panel"><h2>Premium profile badge</h2><p class="muted">Demo benefits: a Premium badge on your account and a highlighted profile style.</p><p class="price">Demo activation is free</p><button id="premiumBtn">Activate demo Premium</button><p id="premiumStatus" class="success"></p><p class="notice">This is not a real purchase and does not process payments.</p></div>
 </section>
 
-<section id="account" class="tabscreen"><h1>Your account</h1><div class="panel"><p id="accountName"></p><p id="accountEmail" class="muted"></p><p id="accountPremium"></p><button class="secondary" id="accountLogout">Log out</button></div></section>
+<section id="account" class="tabscreen">
+  <h1>Your account</h1>
+  <div id="accountGuest" class="panel">
+    <h2>Sign in or create your demo profile</h2>
+    <p class="muted">You can explore EVENTSPOT without signing in. Sign in here to use your profile name for community posts.</p>
+    <form id="loginForm">
+      <label for="displayName">Display name</label><input id="displayName" maxlength="24" placeholder="Your name or gaming alias" required>
+      <label for="email">Email address</label><input id="email" type="email" autocomplete="email" placeholder="you@gmail.com" required>
+      <button type="submit">Sign in</button>
+    </form>
+    <p id="loginError" class="danger small" role="alert"></p>
+    <p class="notice">Demo sign-in only. Any valid email format is accepted. No verification email is sent and no Google, Yahoo or Apple account is connected.</p>
+  </div>
+  <div id="accountMember" class="panel hidden">
+    <p id="accountName"></p><p id="accountEmail" class="muted"></p><p id="accountPremium"></p>
+    <button class="secondary" id="accountLogout">Log out</button>
+  </div>
+</section>
 
 <section id="admin" class="tabscreen"><h1>Admin</h1><div class="notice">Admin tools are disabled until secure server-side authentication and permissions are connected. A browser-only email check is not secure.</div></section>
 
@@ -122,10 +121,19 @@ let saved = read("saved", []);
 let posts = read("posts", []);
 let premium = read("premium", false);
 let rooms = read("rooms", [{id:1,name:"AVIXCODM Community Room",game:"Call of Duty: Mobile",host:"AVIXCODM",roomId:"DEMO-ROOM-01",password:"DEMO-PASS"}]);
-function showLogin(){ $("app").classList.add("hidden"); $("loginGate").classList.remove("hidden"); $("email").value=""; }
+function showLogin(){go("account");}
 function enterApp(e){e.preventDefault();const name=$("displayName").value.trim();const email=$("email").value.trim();if(!name||!$("email").checkValidity()){ $("loginError").textContent="Enter a display name and a valid email address.";return;}profile={name,email};write("profile",profile);$("loginError").textContent="";startApp();}
-function startApp(){if(!profile){showLogin();return;}$("loginGate").classList.add("hidden");$("app").classList.remove("hidden");$("hello").textContent="Hi, "+profile.name;$("accountName").textContent="Display name: "+profile.name;$("accountEmail").textContent="Email: "+profile.email;$("accountPremium").textContent=premium?"⭐ Premium member":"Standard member";$("premiumBtn").classList.toggle("hidden",premium);$("premiumStatus").textContent=premium?"Premium demo is active on this device.":"";renderAll();}
-function logout(){profile=null;localStorage.removeItem("eventspot_profile");showLogin();}
+function startApp(){
+  $("app").classList.remove("hidden");
+  $("accountGuest").classList.toggle("hidden",!!profile);
+  $("accountMember").classList.toggle("hidden",!profile);
+  $("hello").textContent=profile?"Hi, "+profile.name:"Browsing as guest";
+  if(profile){$("accountName").textContent="Display name: "+profile.name;$("accountEmail").textContent="Email: "+profile.email;$("accountPremium").textContent=premium?"⭐ Premium member":"Standard member";}
+  $("premiumBtn").classList.toggle("hidden",premium);
+  $("premiumStatus").textContent=premium?"Premium demo is active on this device.":"";
+  renderAll();
+}
+function logout(){profile=null;localStorage.removeItem("eventspot_profile");startApp();go("account");}
 function go(tab){document.querySelectorAll(".tabscreen").forEach(s=>s.classList.toggle("active",s.id===tab));document.querySelectorAll("#nav button[data-tab]").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));window.scrollTo({top:0,behavior:"smooth"});}
 function eventCard(ev){const isSaved=saved.includes(ev.id);return `<article class="card"><div class="row"><span class="tag">${escapeHTML(ev.category)}</span><span class="price">${ev.price===0?"FREE":"KSh "+Number(ev.price).toLocaleString()}</span></div><h3>${escapeHTML(ev.name)}</h3><p class="muted small">${escapeHTML([ev.town,ev.county,ev.location,ev.date].filter(Boolean).join(" • "))}</p><p>${escapeHTML(ev.description||"No description provided.")}</p><div class="row"><button class="secondary" data-save="${ev.id}">${isSaved?"★ Saved":"☆ Save"}</button><span class="muted small">${ev.pending?"Pending review":"Event listing"}</span></div><p class="notice small">Ticket benefits and event details must be confirmed by the organiser. Free tickets may not include reserved areas, food or drinks.</p></article>`;}
 function escapeHTML(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
@@ -140,10 +148,10 @@ $("nav").addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(
 document.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g)go(g.dataset.go);const s=e.target.closest("[data-save]");if(s){const id=Number(s.dataset.save);saved=saved.includes(id)?saved.filter(x=>x!==id):[...saved,id];write("saved",saved);renderAll();}const t=e.target.closest("[data-toggle]");if(t){const id=t.dataset.toggle;$("pw-"+id).classList.toggle("hidden");$("mask-"+id).classList.toggle("hidden");t.textContent=$("pw-"+id).classList.contains("hidden")?"Show password":"Hide password";}const c=e.target.closest("[data-copy]");if(c){const r=rooms.find(x=>x.id===Number(c.dataset.copy));if(r)navigator.clipboard?.writeText(r.roomId).then(()=>alert("Room ID copied")).catch(()=>alert("Copy not available in this browser"));}});
 ["searchEvents","locationFilter","countyFilter","categoryFilter","freeFilter"].forEach(id=>$(id).addEventListener("input",renderEvents));
 $("eventForm").addEventListener("submit",e=>{e.preventDefault();const ev={id:Date.now(),name:$("eventName").value.trim(),category:$("eventCategory").value,location:$("eventLocation").value,town:$("eventTown").value.trim(),county:$("eventCounty").value,date:$("eventDate").value,price:Number($("eventPrice").value)||0,description:$("eventDescription").value.trim(),pending:true};if(!ev.name)return;events.push(ev);write("events",events);e.target.reset();$("eventPrice").value=0;renderAll();alert("Event saved as a pending local demo submission.");go("explore");});
-$("postForm").addEventListener("submit",e=>{e.preventDefault();const text=$("postText").value.trim();if(!text)return;posts.push({id:Date.now(),text,by:profile.name});write("posts",posts);$("postText").value="";renderPosts();});
+$("postForm").addEventListener("submit",e=>{e.preventDefault();const text=$("postText").value.trim();if(!text)return;posts.push({id:Date.now(),text,by:(profile?profile.name:"Guest")});write("posts",posts);$("postText").value="";renderPosts();});
 $("premiumBtn").addEventListener("click",()=>{premium=true;write("premium",true);startApp();});
 [...$("countyFilter").options].length;counties.forEach(c=>{ $("countyFilter").add(new Option(c,c));$("eventCounty").add(new Option(c,c));});
-if(profile)startApp();else showLogin();
+startApp();
 })();
 </script>
 </body>
