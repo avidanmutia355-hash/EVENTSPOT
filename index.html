@@ -1,338 +1,120 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#080d18">
-  <title>EventSpot | Discover Your Next Experience</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg: #080d18;
-      --panel: #111a2b;
-      --panel2: #172238;
-      --red: #f04452;
-      --blue: #54c9ff;
-      --white: #f7f9ff;
-      --muted: #9aa8bd;
-      --gold: #f5c65b;
-      --border: rgba(255, 255, 255, 0.09);
-    }
-    * { box-sizing: border-box; scroll-behavior: smooth; }
-    body { margin: 0; background: var(--bg); color: var(--white); font-family: Inter, sans-serif; }
-    a { color: inherit; text-decoration: none; }
-    button, input, select, textarea { font: inherit; }
-    button, .btn { cursor: pointer; transition: 0.2s ease; }
-    button:hover, .btn:hover { transform: translateY(-2px); filter: brightness(1.1); }
-    [hidden] { display: none !important; }
-    .navbar { min-height: 76px; padding: 18px 6%; display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; background: rgba(8, 13, 24, 0.95); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 20; backdrop-filter: blur(15px); }
-    .logo { font-size: 24px; font-weight: 900; letter-spacing: -1px; }
-    .logo span { color: var(--red); }
-    nav { display: flex; gap: 22px; align-items: center; flex-wrap: wrap; }
-    nav a { font-size: 13px; color: var(--muted); font-weight: 600; }
-    nav a:hover { color: var(--blue); }
-    .hero { padding: 110px 8% 90px; min-height: 550px; background: radial-gradient(circle at 85% 30%, rgba(84, 201, 255, 0.14), transparent 35%), radial-gradient(circle at 15% 80%, rgba(240, 68, 82, 0.16), transparent 35%), var(--bg); }
-    .eyebrow { color: var(--blue); font-size: 11px; font-weight: 800; letter-spacing: 3px; }
-    .hero h1 { font-size: clamp(45px, 7vw, 82px); line-height: 1.05; letter-spacing: -4px; margin: 20px 0; font-weight: 900; }
-    .hero h1 span { color: var(--blue); }
-    .hero > p:not(.eyebrow) { color: var(--muted); max-width: 480px; line-height: 1.8; margin-bottom: 30px; }
-    .btn { display: inline-block; border: 0; border-radius: 10px; padding: 14px 22px; font-weight: 800; font-size: 13px; margin: 5px; }
-    .primary { background: var(--red); color: white; }
-    .secondary { background: var(--panel2); color: var(--white); border: 1px solid var(--border); }
-    .hero-stats { display: flex; gap: 55px; margin-top: 65px; flex-wrap: wrap; }
-    .hero-stats div { display: flex; flex-direction: column; gap: 7px; }
-    .hero-stats strong { font-size: 23px; }
-    .hero-stats span { color: var(--muted); font-size: 12px; }
-    .section { padding: 80px 7%; border-top: 1px solid var(--border); }
-    .section h2 { font-size: clamp(29px, 4vw, 42px); margin: 12px 0; letter-spacing: -1.5px; }
-    .section > p:not(.eyebrow) { color: var(--muted); line-height: 1.7; }
-    .filters { display: grid; grid-template-columns: 2fr 1.5fr 1fr 1fr; gap: 12px; margin: 30px 0; }
-    input, select, textarea { width: 100%; padding: 14px; color: white; background: var(--panel); border: 1px solid var(--border); border-radius: 9px; outline: none; margin: 6px 0; }
-    input:focus, select:focus, textarea:focus { border-color: var(--blue); }
-    select option { background: var(--panel); }
-    textarea { min-height: 110px; resize: vertical; }
-    .event-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(245px, 1fr)); gap: 20px; margin: 30px 0; }
-    .event-card { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; transition: 0.25s; }
-    .event-card:hover { transform: translateY(-6px); border-color: var(--blue); }
-    .event-image { height: 170px; width: 100%; object-fit: cover; background: var(--panel2); }
-    .event-card-content { padding: 20px; }
-    .event-card h3 { margin: 10px 0; font-size: 19px; }
-    .event-card p { color: var(--muted); font-size: 13px; line-height: 1.6; }
-    .event-tag { display: inline-block; color: var(--blue); background: rgba(84, 201, 255, 0.1); padding: 6px 10px; border-radius: 20px; font-size: 10px; font-weight: 800; }
-    .premium-tag { color: var(--gold); background: rgba(245, 198, 91, 0.12); }
-    .premium-section { background: radial-gradient(circle at 90% 10%, rgba(245, 198, 91, 0.13), transparent 35%), #101626; }
-    .premium-section .eyebrow { color: var(--gold); }
-    .premium-features { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; margin: 35px 0; }
-    .premium-features article { padding: 24px; background: rgba(255, 255, 255, 0.035); border: 1px solid rgba(245, 198, 91, 0.2); border-radius: 14px; }
-    .premium-features h3 { font-size: 16px; }
-    .premium-features p { color: var(--muted); font-size: 13px; line-height: 1.7; }
-    #premiumStatus { color: var(--gold); font-weight: 700; }
-    #premiumConfirmation { color: var(--blue); }
-    .form-card { max-width: 550px; padding: 25px; background: var(--panel); border: 1px solid var(--border); border-radius: 15px; margin-top: 25px; }
-    #membershipBadge { color: var(--gold); font-weight: 900; margin: 15px 0; }
-    #profileDetails { margin-top: 20px; }
-    .logout-control { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; padding: 12px 20px; margin-top: 20px; background: var(--panel2); color: white; border: 1px solid var(--border); border-radius: 12px; font-weight: 700; font-size: 12px; }
-    .logout-arrow { font-size: 28px; color: var(--red); }
-    #communityPosts > div { background: var(--panel); padding: 20px; border-radius: 12px; margin: 15px 0; border: 1px solid var(--border); }
-    .admin-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px; margin: 30px 0; }
-    .admin-stat { padding: 22px; background: var(--panel); border: 1px solid var(--border); border-radius: 13px; }
-    .admin-stat strong { display: block; font-size: 26px; color: var(--blue); margin-top: 10px; }
-    .admin-panel { padding: 25px; background: var(--panel); border: 1px solid var(--border); border-radius: 14px; margin: 20px 0; }
-    .admin-panel h3 { margin-top: 0; }
-    .modal { display: none; position: fixed; inset: 0; z-index: 50; background: rgba(0, 0, 0, 0.8); padding: 20px; overflow-y: auto; align-items: center; justify-content: center; }
-    .modal.show { display: flex; }
-    .modal-content { width: 100%; max-width: 550px; background: var(--panel); border: 1px solid var(--border); border-radius: 18px; padding: 30px; position: relative; margin: auto; }
-    .close-btn { position: absolute; top: 12px; right: 15px; border: 0; background: transparent; color: white; font-size: 28px; }
-    footer { padding: 45px 7%; border-top: 1px solid var(--border); text-align: center; }
-    footer p { color: var(--muted); font-size: 12px; }
-    @media (max-width: 800px) {
-      .filters { grid-template-columns: 1fr 1fr; }
-      .navbar { align-items: flex-start; }
-      nav { gap: 14px; }
-      .hero { padding: 75px 7%; }
-    }
-    @media (max-width: 520px) {
-      .filters { grid-template-columns: 1fr; }
-      .hero h1 { letter-spacing: -2px; }
-      .hero-stats { gap: 25px; }
-      .section { padding: 60px 6%; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EVENTSPOT | Discover what's happening</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#080d18;--panel:#111a2b;--panel2:#172238;--red:#f04452;--blue:#54c9ff;--white:#f7f9ff;--muted:#9aa8bd;--gold:#f5c451;--line:#26344b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--white);font-family:Inter,Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}.app{min-height:100vh}.topbar{position:sticky;top:0;z-index:20;background:rgba(8,13,24,.94);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);padding:14px 5%;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{font-size:23px;font-weight:900;letter-spacing:-1px}.brand span{color:var(--red)}nav{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}nav a{color:var(--muted);text-decoration:none;padding:9px 11px;border-radius:9px;font-size:12px;font-weight:700}nav a:hover,nav a.active{background:var(--panel2);color:white}.container{width:min(1180px,90%);margin:auto}.hero{padding:76px 0 56px;background:radial-gradient(ellipse at 80% 20%,rgba(84,201,255,.14),transparent 35%),radial-gradient(ellipse at 10% 40%,rgba(240,68,82,.16),transparent 35%)}.eyebrow{color:var(--blue);font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}.hero h1{font-size:clamp(38px,7vw,76px);line-height:1.02;letter-spacing:-4px;margin:14px 0}.hero h1 span{color:var(--red)}.hero p{color:var(--muted);max-width:620px;line-height:1.7}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}.btn{padding:12px 17px;border-radius:10px;background:var(--red);color:white;font-weight:800}.btn.secondary{background:var(--panel2);border:1px solid var(--line)}.btn.blue{background:var(--blue);color:#06111b}.btn.gold{background:var(--gold);color:#211700}.stats{display:flex;gap:35px;margin-top:38px;flex-wrap:wrap}.stat strong{font-size:25px;display:block}.stat small{color:var(--muted)}section{padding:55px 0;scroll-margin-top:85px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:22px}.section-head h2{font-size:29px;letter-spacing:-1px;margin:6px 0}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:19px;min-width:0}.card h3{margin:9px 0;font-size:18px}.card p{color:var(--muted);font-size:13px;line-height:1.6}.tag{display:inline-block;background:rgba(84,201,255,.12);color:var(--blue);padding:6px 9px;border-radius:7px;font-size:10px;font-weight:800;text-transform:uppercase}.tag.red{background:rgba(240,68,82,.13);color:#ff7781}.tag.gold{background:rgba(245,196,81,.13);color:var(--gold)}.filters,.form-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:18px}.field{display:flex;flex-direction:column;gap:7px}.field label{font-size:11px;color:var(--muted);font-weight:700}.field input,.field select,.field textarea,.filters input,.filters select{width:100%;background:#0b1322;color:white;border:1px solid var(--line);border-radius:9px;padding:12px;outline:none}.field textarea{min-height:80px;resize:vertical}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--blue)}.event-card{display:flex;flex-direction:column;gap:10px}.event-card .meta{font-size:12px;color:var(--muted)}.event-card .bottom{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:8px}.small-btn{padding:9px 12px;border-radius:8px;background:var(--panel2);color:white;font-size:11px;font-weight:800}.small-btn.primary{background:var(--red)}.small-btn.blue{background:var(--blue);color:#06111b}.small-btn.gold{background:var(--gold);color:#211700}.empty{padding:28px;text-align:center;color:var(--muted);background:var(--panel);border-radius:14px;border:1px dashed var(--line)}.notice{padding:13px 15px;border-radius:10px;background:rgba(245,196,81,.1);border:1px solid rgba(245,196,81,.3);color:#f6d98f;font-size:12px;line-height:1.6;margin:15px 0}.gaming-hero{background:linear-gradient(120deg,rgba(240,68,82,.15),rgba(84,201,255,.1));border:1px solid var(--line);border-radius:18px;padding:25px;margin-bottom:20px}.price{font-size:22px;font-weight:900;color:var(--gold)}.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.pill{font-size:10px;padding:5px 8px;border-radius:20px;background:#202d43;color:var(--muted)}.modal{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:50;display:none;align-items:center;justify-content:center;padding:20px}.modal.open{display:flex}.modal-box{width:min(520px,100%);max-height:90vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px}.modal-head{display:flex;justify-content:space-between;align-items:center}.close{background:var(--panel2);color:white;border-radius:8px;padding:8px 11px}.hidden{display:none!important}.premium{background:linear-gradient(135deg,#302711,#171d2a);border:1px solid #78602b}.footer{border-top:1px solid var(--line);padding:28px 5%;color:var(--muted);font-size:12px;text-align:center}.profile-line{display:flex;gap:12px;align-items:center}.avatar{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--panel2);font-weight:900;color:var(--blue)}@media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.topbar{align-items:flex-start;flex-direction:column}nav{justify-content:flex-start}.filters,.form-grid{grid-template-columns:1fr 1fr}}@media(max-width:540px){.grid{grid-template-columns:1fr}.filters,.form-grid{grid-template-columns:1fr}.hero{padding:52px 0}.hero h1{letter-spacing:-2px}.stats{gap:20px}.section-head{align-items:flex-start;flex-direction:column}}
+</style>
 </head>
 <body>
 <div class="app">
-  <header class="navbar">
-    <a href="#" class="logo">EVENT<span>SPOT</span></a>
-    <nav>
-      <a href="#home">Home</a><a href="#events">Discover</a><a href="#calendar">Calendar</a><a href="#community">Community</a><a href="#premium">Premium</a><a href="#account" id="accountNav">My Account</a><a href="#admin" id="adminNav" hidden>Admin</a>
-    </nav>
-  </header>
-  <main>
-    <section id="home" class="hero">
-      <p class="eyebrow">DISCOVER YOUR NEXT EXPERIENCE</p>
-      <h1>Find your next<br><span>great experience.</span></h1>
-      <p>Discover events, connect with people and make memories.</p>
-      <a href="#events" class="btn primary">Explore Events</a><a href="#organizer" class="btn secondary">Host an Event</a>
-      <div class="hero-stats"><div><strong id="heroEventCount">0</strong><span>Events</span></div><div><strong id="heroBookingCount">0</strong><span>Bookings</span></div><div><strong>Worldwide</strong><span>Discover</span></div></div>
-    </section>
-    <section id="events" class="section">
-      <p class="eyebrow">EXPLORE THE WORLD</p><h2>Discover Events</h2><p>Find events happening around you and around the world.</p>
-      <div class="filters">
-        <input id="searchInput" placeholder="Search events..."><input id="locationFilter" placeholder="City or country">
-        <select id="categoryFilter"><option value="All">All Categories</option><option>Music</option><option>Sports</option><option>Gaming</option><option>Technology</option><option>Education</option><option>Business</option><option>Community</option><option>Other</option></select>
-        <select id="sortFilter"><option value="date">Soonest first</option><option value="price">Lowest price</option><option value="name">Name A-Z</option></select>
-      </div>
-      <div id="eventList" class="event-grid"></div><button id="loadMoreBtn" class="btn secondary">Load More</button>
-    </section>
-    <section id="calendar" class="section"><p class="eyebrow">PLAN AHEAD</p><h2>Event Calendar</h2><div id="calendarList"></div></section>
-    <section id="favorites" class="section"><p class="eyebrow">YOUR COLLECTION</p><h2>Saved Events</h2><div id="favoriteList" class="event-grid"></div></section>
-    <section id="bookings" class="section"><p class="eyebrow">YOUR EXPERIENCES</p><h2>My Bookings</h2><div id="bookingList"></div></section>
-    <section id="premium" class="section premium-section">
-      <p class="eyebrow">EVENTSPOT PLUS</p><h2>Experience more.</h2><p>Unlock exclusive experiences with Premium.</p>
-      <div class="premium-features">
-        <article><h3>⚡ Early Access</h3><p>Access selected events before everyone else.</p></article>
-        <article><h3>🎟️ Special Discounts</h3><p>Unlock discounts on eligible tickets.</p></article>
-        <article><h3>👑 Exclusive Events</h3><p>Discover Premium-only experiences.</p></article>
-        <article><h3>🚀 Priority Booking</h3><p>Priority access to eligible bookings.</p></article>
-        <article><h3>🔕 Ad-Free</h3><p>Enjoy an ad-free experience.</p></article>
-      </div>
-      <h3 id="premiumPrice">EventSpot Premium</h3><button id="premiumBtn" class="btn primary">Explore Premium</button><p id="premiumStatus">Free membership</p><p id="premiumConfirmation"></p>
-    </section>
-    <section id="account" class="section">
-      <p class="eyebrow">YOUR PROFILE</p><h2>My Account</h2><div id="accountStatus">Not logged in</div><div id="membershipBadge"></div>
-      <div id="accountForm" class="form-card"><input id="accountName" placeholder="Full name"><input id="accountEmail" type="email" placeholder="Email address"><button id="loginBtn" class="btn primary">Create Account / Sign In</button></div>
-      <div id="profileDetails"></div><button id="logoutBtn" class="logout-control" hidden><span class="logout-arrow">↪</span><span>Logout</span></button>
-    </section>
-    <section id="organizer" class="section">
-      <p class="eyebrow">CREATE SOMETHING</p><h2>Host an Event</h2><p>Submit your event to EventSpot.</p>
-      <div class="form-card">
-        <input id="eventName" placeholder="Event name"><input id="eventLocation" placeholder="City and country"><input id="eventDate" type="date"><input id="eventImage" placeholder="Event image URL (optional)">
-        <select id="eventCategory"><option>Music</option><option>Sports</option><option>Gaming</option><option>Technology</option><option>Education</option><option>Business</option><option>Community</option><option>Other</option></select>
-        <textarea id="eventDescription" placeholder="Describe your event"></textarea><input id="eventPrice" type="number" min="0" placeholder="Regular ticket price (KSh)"><button id="createEventBtn" class="btn primary">Submit Event</button><p id="organizerMessage"></p>
-      </div>
-    </section>
-    <section id="community" class="section">
-      <p class="eyebrow">MEET THE COMMUNITY</p><h2>EventSpot Community</h2>
-      <div class="form-card"><textarea id="postInput" placeholder="Share something with everyone..."></textarea><button id="postBtn" class="btn primary">Publish Post</button></div><div id="communityPosts"></div>
-    </section>
-    <section id="admin" class="section" hidden>
-      <p class="eyebrow">PRIVATE CONTROL CENTRE</p><h2>Admin Dashboard</h2><p>Manage your EventSpot platform.</p><div id="adminStats" class="admin-stats"></div>
-      <div class="admin-panel"><h3>Event Management</h3><div id="adminEventList"></div></div>
-      <div class="admin-panel"><h3>Pending Event Approvals</h3><div id="pendingEventList"></div></div>
-      <div class="admin-panel"><h3>Booking Management</h3><input id="adminReference" placeholder="Search booking reference"><button id="lookupBookingBtn" class="btn secondary">Find Booking</button><div id="adminResult"></div><div id="adminBookingList"></div></div>
-      <div class="admin-panel"><h3>Registered Users</h3><input id="adminUserSearch" placeholder="Search users"><div id="adminUserList"></div></div>
-      <div class="admin-panel"><h3>Premium Members</h3><div id="adminPremiumList"></div></div>
-      <div class="admin-panel"><h3>Community Management</h3><div id="adminPostList"></div></div>
-    </section>
-  </main>
-  <footer><a href="#" class="logo">EVENT<span>SPOT</span></a><p>Discover more. Experience more.</p><p>© 2026 EventSpot</p></footer>
+<header class="topbar">
+  <a class="brand" href="#home" style="text-decoration:none;color:white">EVENT<span>SPOT</span></a>
+  <nav>
+    <a href="#home">Home</a><a href="#discover">Discover</a><a href="#gaming">Gaming</a><a href="#calendar">Calendar</a><a href="#community">Community</a><a href="#premium">Premium</a><a href="#account">My Account</a><a href="#admin" id="adminNav" class="hidden">Admin</a>
+  </nav>
+</header>
+<main>
+<section class="hero" id="home"><div class="container">
+  <div class="eyebrow">Find your next experience</div>
+  <h1>Discover what's <span>happening.</span></h1>
+  <p>Find events, meet communities and join gaming rooms. From local meetups to online tournaments, your next experience starts here.</p>
+  <div class="actions"><a class="btn" href="#discover" style="text-decoration:none">Explore events</a><a class="btn secondary" href="#gaming" style="text-decoration:none">Explore gaming</a></div>
+  <div class="stats"><div class="stat"><strong id="eventCount">0</strong><small>Events listed</small></div><div class="stat"><strong id="roomCount">0</strong><small>Gaming rooms</small></div><div class="stat"><strong id="postCount">0</strong><small>Community posts</small></div></div>
+</div></section>
+
+<section id="discover"><div class="container">
+  <div class="section-head"><div><div class="eyebrow">Explore</div><h2>Discover events</h2><div class="muted">Find something happening near you or online.</div></div><button class="btn secondary" onclick="document.getElementById('eventFormWrap').classList.toggle('hidden')">+ Submit an event</button></div>
+  <div class="filters"><input id="eventSearch" placeholder="Search events..." oninput="renderEvents()"><select id="eventCategory" onchange="renderEvents()"><option value="">All categories</option><option>Gaming</option><option>Music</option><option>Sports</option><option>Education</option><option>Community</option><option>Technology</option></select><select id="eventLocation" onchange="renderEvents()"><option value="">All locations</option><option>Kenya</option><option>Online</option></select></div>
+  <div id="events" class="grid"></div>
+  <div id="eventFormWrap" class="card hidden" style="margin-top:18px"><h3>Submit an event</h3><div class="form-grid"><div class="field"><label>Event name</label><input id="newEventName"></div><div class="field"><label>Category</label><select id="newEventCategory"><option>Gaming</option><option>Music</option><option>Sports</option><option>Education</option><option>Community</option><option>Technology</option></select></div><div class="field"><label>Location</label><input id="newEventLocation" placeholder="e.g. Nairobi or Online"></div><div class="field"><label>Date</label><input id="newEventDate" type="date"></div><div class="field"><label>Price</label><input id="newEventPrice" placeholder="Free or KSh 500"></div><div class="field"><label>Contact / link</label><input id="newEventLink" placeholder="Optional"></div></div><button class="btn" onclick="submitEvent()">Send for review</button></div>
+</div></section>
+
+<section id="gaming"><div class="container">
+  <div class="section-head"><div><div class="eyebrow">Play together</div><h2>EVENTSPOT Gaming</h2><div class="muted">Discover gaming rooms and community tournaments.</div></div><button class="btn" onclick="openRoomForm()">+ Host a room</button></div>
+  <div class="gaming-hero"><div class="eyebrow">Mobile • PC • Laptop • Tablet</div><h2 style="margin:9px 0">Your next match starts here.</h2><p class="muted">Browse rooms for Call of Duty Mobile, PUBG Mobile, Free Fire and other games. Hosts create the actual lobby inside the game, then share its details here.</p></div>
+  <div class="filters"><input id="roomSearch" placeholder="Search games or rooms..." oninput="renderRooms()"><select id="roomPlatform" onchange="renderRooms()"><option value="">All devices</option><option>Mobile</option><option>PC</option><option>Laptop</option><option>Tablet</option></select><select id="roomGame" onchange="renderRooms()"><option value="">All games</option><option>Call of Duty Mobile</option><option>PUBG Mobile</option><option>Free Fire</option><option>Other</option></select></div>
+  <div class="notice">Demo mode: entry fees and prizes are displayed as host-provided information only. EVENTSPOT does not collect payments, hold money or guarantee prizes. Do not send money to unknown hosts. Any real-money tournaments need appropriate adult supervision, legal checks and game-rule compliance.</div>
+  <div id="rooms" class="grid"></div>
+</div></section>
+
+<section id="calendar"><div class="container"><div class="eyebrow">Your schedule</div><h2>Calendar & saved events</h2><div id="calendarList" class="grid"></div></div></section>
+<section id="community"><div class="container"><div class="section-head"><div><div class="eyebrow">Meet the community</div><h2>Community board</h2></div></div><div class="card"><div class="field"><label>Share an update</label><textarea id="postText" placeholder="Share an event, gaming tip or community update..."></textarea></div><button class="btn" style="margin-top:10px" onclick="addPost()">Publish post</button></div><div id="posts" class="grid" style="margin-top:18px"></div></div></section>
+<section id="premium"><div class="container"><div class="card premium"><div class="eyebrow" style="color:var(--gold)">EVENTSPOT Premium</div><h2>More access. More experiences.</h2><p class="muted">Premium concept preview: early access to selected events, member badge, exclusive community features and priority booking.</p><div class="actions"><button class="btn gold" onclick="activatePremium()">Preview Premium badge</button><span id="premiumStatus" class="pill">Free member</span></div><p class="muted" style="font-size:11px">This is a visual demo only. No purchase or payment is processed.</p></div></div></section>
+<section id="account"><div class="container"><div class="eyebrow">Your space</div><h2>My Account</h2><div class="card"><div id="profile" class="muted">Create a demo profile to save events and post in the community.</div><div id="accountForm" class="form-grid" style="margin-top:16px"><div class="field"><label>Your name</label><input id="userName" placeholder="Your name"></div><div class="field"><label>Email</label><input id="userEmail" type="email" placeholder="you@example.com"></div></div><div class="actions"><button id="accountBtn" class="btn" onclick="saveAccount()">Create demo profile</button><button id="logoutBtn" class="btn secondary hidden" onclick="logout()">↧ Logout</button></div></div></div></section>
+<section id="admin" class="hidden"><div class="container"><div class="eyebrow">Admin preview</div><h2>Admin dashboard</h2><div class="notice">This admin screen is only a front-end preview. It is NOT secure. Do not use it for real user data, payments or private moderation until server-side authentication and permissions are added.</div><div class="grid"><div class="card"><h3>Pending event submissions</h3><div id="pendingEvents"></div></div><div class="card"><h3>Gaming rooms</h3><div id="adminRooms"></div></div><div class="card"><h3>Community posts</h3><div id="adminPosts"></div></div></div></div></section>
+</main>
+<footer class="footer">EVENTSPOT • Discover events. Find your people. Play together.</footer>
 </div>
-<div id="eventModal" class="modal"><div class="modal-content"><button id="closeEventModal" class="close-btn">×</button><div id="eventDetails"></div><button id="bookEventBtn" class="btn primary">Book Tickets</button></div></div>
-<div id="ticketModal" class="modal"><div class="modal-content"><button id="closeTicketModal" class="close-btn">×</button><h2>Book Your Tickets</h2><label for="ticketType">Ticket type</label><select id="ticketType"><option value="Free">Free</option><option value="Regular">Regular</option><option value="VIP">VIP</option></select><label for="ticketQuantity">Quantity</label><input id="ticketQuantity" type="number" min="1" max="10" value="1"><p id="bookingTotal">Total: KSh 0</p><button id="confirmBookingBtn" class="btn primary">Confirm Booking</button><p id="bookingMessage"></p></div></div>
-<div id="ticketDisplayModal" class="modal"><div class="modal-content"><button id="closeDisplayTicketModal" class="close-btn">×</button><h2>Your Event Ticket</h2><div id="ticketDetails"></div><div id="ticketQR"></div><button id="printTicketBtn" class="btn primary">Print Ticket</button></div></div>
+
+<div class="modal" id="roomModal"><div class="modal-box"><div class="modal-head"><h3>Host a gaming room</h3><button class="close" onclick="closeModal('roomModal')">✕</button></div>
+<div class="form-grid" style="grid-template-columns:1fr 1fr">
+<div class="field"><label>Room / tournament name</label><input id="roomName" placeholder="Friday Night Scrims"></div>
+<div class="field"><label>Game</label><select id="hostGame"><option>Call of Duty Mobile</option><option>PUBG Mobile</option><option>Free Fire</option><option>Other</option></select></div>
+<div class="field"><label>Device</label><select id="hostPlatform"><option>Mobile</option><option>PC</option><option>Laptop</option><option>Tablet</option></select></div>
+<div class="field"><label>Game mode</label><input id="roomMode" placeholder="MP, BR, Battle Royale..."></div>
+<div class="field"><label>Room ID / lobby code</label><input id="roomCode" placeholder="Add after creating the lobby"></div>
+<div class="field"><label>Room password (optional)</label><input id="roomPassword" placeholder="Only share with players"></div>
+<div class="field"><label>Entry fee (display only)</label><input id="roomFee" placeholder="Free or KSh 0"></div>
+<div class="field"><label>Prize / reward (display only)</label><input id="roomPrize" placeholder="e.g. KSh 1,000 or gift"></div>
+<div class="field"><label>Player limit</label><input id="roomSlots" type="number" min="2" max="100" value="10"></div>
+<div class="field"><label>Start date and time</label><input id="roomTime" type="datetime-local"></div>
+</div>
+<div class="field"><label>Rules / details</label><textarea id="roomRules" placeholder="Explain the rules, eligibility and how players join..."></textarea></div>
+<div class="notice">Only post rooms you are allowed to host. Do not post personal information. This demo does not process entry fees or distribute rewards.</div>
+<button class="btn" style="width:100%" onclick="createRoom()">Publish room</button>
+</div></div>
+<div class="modal" id="detailModal"><div class="modal-box"><div class="modal-head"><h3 id="detailTitle">Details</h3><button class="close" onclick="closeModal('detailModal')">✕</button></div><div id="detailBody"></div></div></div>
+
 <script>
-// ==========================================
-// EVENTSPOT V1.2
-// ==========================================
 const ADMIN_EMAIL = "avidanmutia355@gmail.com";
-const $ = id => document.getElementById(id);
-function loadData(key, fallback) { try { const data = localStorage.getItem("eventspot_" + key); return data ? JSON.parse(data) : fallback; } catch { return fallback; } }
-function saveData(key, value) { localStorage.setItem("eventspot_" + key, JSON.stringify(value)); }
-function escapeHTML(value) { return String(value ?? "").replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]); }
-function makeID() { return "EV" + Date.now().toString(36).toUpperCase(); }
-function money(value) { return "KSh " + Number(value).toLocaleString(); }
-function futureDate(days) { const date = new Date(); date.setDate(date.getDate() + days); return date.toISOString().slice(0, 10); }
-const defaultEvents = [
-  { id: "1", name: "Nairobi Music Festival", location: "Nairobi, Kenya", date: futureDate(15), category: "Music", description: "Experience an exciting day of live music and entertainment.", image: "https://images.unsplash.com/photo-1459749411175-04bf5292ceea?w=900", prices: { Free: 0, Regular: 1500, VIP: 4000 }, approved: true, premiumOnly: false },
-  { id: "2", name: "Gaming Championship", location: "Nairobi, Kenya", date: futureDate(25), category: "Gaming", description: "A gaming competition bringing players together.", image: "https://images.unsplash.com/photo-1542751371-adc38448a05e?w=900", prices: { Free: 0, Regular: 500, VIP: 1500 }, approved: true, premiumOnly: false },
-  { id: "3", name: "Technology Summit", location: "London, UK", date: futureDate(35), category: "Technology", description: "Discover new ideas, technology and innovation.", image: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=900", prices: { Free: 0, Regular: 2000, VIP: 5000 }, approved: true, premiumOnly: false },
-  { id: "4", name: "Premium Experience Night", location: "Nairobi, Kenya", date: futureDate(45), category: "Community", description: "An exclusive sample event for EventSpot Premium members.", image: "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=900", prices: { Free: 0, Regular: 1000, VIP: 3000 }, approved: true, premiumOnly: true },
-  { id: "5", name: "Sports Fan Weekend", location: "Mombasa, Kenya", date: futureDate(55), category: "Sports", description: "A weekend celebrating sports and community.", image: "https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=900", prices: { Free: 0, Regular: 800, VIP: 2000 }, approved: true, premiumOnly: false }
+const starterEvents = [
+{id:1,name:"Community Gaming Meetup",category:"Gaming",location:"Online",date:"2027-01-10",price:"Free",description:"Meet other players, share tips and find teammates.",approved:true},
+{id:2,name:"Youth Tech Workshop",category:"Technology",location:"Kenya",date:"2027-01-17",price:"Free",description:"A beginner-friendly technology and creativity meetup.",approved:true},
+{id:3,name:"Weekend Football Festival",category:"Sports",location:"Kenya",date:"2027-01-24",price:"Free",description:"A community sports day for fans and players.",approved:true}
 ];
-let events = loadData("events", defaultEvents), bookings = loadData("bookings", []), favorites = loadData("favorites", []), users = loadData("users", []), posts = loadData("posts", []), currentUser = loadData("currentUser", null);
-let selectedEvent = null, currentTicket = null, visibleCount = 20;
-function isPremium() { return Boolean(currentUser && currentUser.premium); }
-function isAdmin() { return Boolean(currentUser && currentUser.email.toLowerCase() === ADMIN_EMAIL.toLowerCase()); }
-function displayEvents() {
-  const search = $("searchInput").value.toLowerCase(), location = $("locationFilter").value.toLowerCase(), category = $("categoryFilter").value;
-  let filtered = events.filter(event => event.approved && event.name.toLowerCase().includes(search) || false);
-  filtered = events.filter(event => {
-    if (!event.approved) return false;
-    const matchesSearch = event.name.toLowerCase().includes(search) || event.description.toLowerCase().includes(search);
-    const matchesLocation = event.location.toLowerCase().includes(location);
-    const matchesCategory = category === "All" || event.category === category;
-    return matchesSearch && matchesLocation && matchesCategory;
-  });
-  const sort = $("sortFilter").value;
-  if (sort === "date") filtered.sort((a, b) => a.date.localeCompare(b.date));
-  if (sort === "name") filtered.sort((a, b) => a.name.localeCompare(b.name));
-  if (sort === "price") filtered.sort((a, b) => a.prices.Regular - b.prices.Regular);
-  $("eventList").innerHTML = filtered.slice(0, visibleCount).map(event => `
-    <article class="event-card"><img class="event-image" src="${escapeHTML(event.image)}" alt="${escapeHTML(event.name)}" onerror="this.style.display='none'"><div class="event-card-content">
-    <span class="event-tag">${escapeHTML(event.category)}</span>${event.premiumOnly ? '<span class="event-tag premium-tag">👑 Premium</span>' : ""}
-    <h3>${escapeHTML(event.name)}</h3><p>📍 ${escapeHTML(event.location)}</p><p>📅 ${escapeHTML(event.date)}</p><p>${escapeHTML(event.description)}</p><p><strong>${money(event.prices.Regular)}</strong> onwards</p>
-    <button class="btn primary" data-open="${escapeHTML(event.id)}">View Event</button><button class="btn secondary" data-favorite="${escapeHTML(event.id)}">${favorites.includes(event.id) ? "♥ Saved" : "♡ Save"}</button></div></article>
-  `).join("") || "<p>No events found.</p>";
-  $("heroEventCount").textContent = events.filter(e => e.approved).length;
-  $("heroBookingCount").textContent = bookings.length;
-}
-["searchInput", "locationFilter", "categoryFilter", "sortFilter"].forEach(id => $(id).addEventListener("input", displayEvents));
-$("loadMoreBtn").addEventListener("click", () => { visibleCount += 20; displayEvents(); });
-function openEvent(id) {
-  const event = events.find(e => e.id === id); if (!event) return;
-  if (event.premiumOnly && !isPremium()) { alert("This event is exclusive to Premium members."); location.hash = "premium"; return; }
-  selectedEvent = event;
-  $("eventDetails").innerHTML = `<img src="${escapeHTML(event.image)}" style="width:100%;border-radius:12px" onerror="this.style.display='none'"><h2>${escapeHTML(event.name)}</h2><p>📍 ${escapeHTML(event.location)}</p><p>📅 ${escapeHTML(event.date)}</p><p>${escapeHTML(event.description)}</p><p>Regular: ${money(event.prices.Regular)}</p><p>VIP: ${money(event.prices.VIP)}</p>${event.premiumOnly ? "<p>👑 Premium exclusive</p>" : ""}`;
-  $("eventModal").classList.add("show");
-}
-$("eventList").addEventListener("click", e => { const open = e.target.closest("[data-open]"), favorite = e.target.closest("[data-favorite]"); if (open) openEvent(open.dataset.open); if (favorite) toggleFavorite(favorite.dataset.favorite); });
-$("closeEventModal").onclick = () => $("eventModal").classList.remove("show");
-function toggleFavorite(id) { if (favorites.includes(id)) favorites = favorites.filter(item => item !== id); else favorites.push(id); saveData("favorites", favorites); displayEvents(); displayFavorites(); }
-function displayFavorites() { const saved = events.filter(e => favorites.includes(e.id) && e.approved); $("favoriteList").innerHTML = saved.map(event => `<div class="admin-panel"><h3>${escapeHTML(event.name)}</h3><p>${escapeHTML(event.location)}</p><button class="btn primary" data-fav-open="${escapeHTML(event.id)}">View Event</button><button class="btn secondary" data-fav-remove="${escapeHTML(event.id)}">Remove</button></div>`).join("") || "<p>No saved events yet.</p>"; }
-$("favoriteList").addEventListener("click", e => { const open = e.target.closest("[data-fav-open]"), remove = e.target.closest("[data-fav-remove]"); if (open) openEvent(open.dataset.favOpen); if (remove) toggleFavorite(remove.dataset.favRemove); });
-function displayCalendar() { const upcoming = events.filter(e => e.approved && e.date >= futureDate(0)).sort((a, b) => a.date.localeCompare(b.date)); $("calendarList").innerHTML = upcoming.map(event => `<div class="admin-panel"><h3>${escapeHTML(event.name)}</h3><p>📅 ${escapeHTML(event.date)}</p><p>${escapeHTML(event.location)}</p></div>`).join("") || "<p>No upcoming events.</p>"; }
-function updateAccount() {
-  if (currentUser) {
-    $("accountStatus").textContent = "Welcome, " + currentUser.name + "!"; $("accountForm").hidden = true; $("logoutBtn").hidden = false;
-    $("profileDetails").innerHTML = `<div class="admin-panel"><h3>${escapeHTML(currentUser.name)}</h3><p>${escapeHTML(currentUser.email)}</p><p>${isPremium() ? "👑 Premium Member" : "Free Member"}</p></div>`; $("accountNav").textContent = "My Profile";
-  } else { $("accountStatus").textContent = "Not logged in"; $("accountForm").hidden = false; $("logoutBtn").hidden = true; $("profileDetails").innerHTML = ""; $("accountNav").textContent = "My Account"; }
-  $("adminNav").hidden = !isAdmin(); $("admin").hidden = !isAdmin(); updatePremium(); displayBookings();
-}
-$("loginBtn").addEventListener("click", () => {
-  const name = $("accountName").value.trim(), email = $("accountEmail").value.trim().toLowerCase();
-  if (!name || !email || !email.includes("@")) { alert("Enter a valid name and email."); return; }
-  let existing = users.find(user => user.email === email);
-  if (existing) currentUser = existing; else { currentUser = { id: makeID(), name, email, premium: false, created: new Date().toISOString(), suspended: false }; users.push(currentUser); }
-  if (currentUser.suspended && !isAdmin()) { currentUser = null; alert("This demo account is suspended."); return; }
-  saveData("users", users); saveData("currentUser", currentUser); updateAccount(); updateAdmin(); alert("Account profile created successfully!");
-});
-$("logoutBtn").addEventListener("click", () => { currentUser = null; saveData("currentUser", null); updateAccount(); updateAdmin(); });
-function updatePremium() {
-  $("premiumStatus").textContent = isPremium() ? "👑 Premium membership active" : "Free membership";
-  $("premiumBtn").textContent = isPremium() ? "Deactivate Premium Demo" : "Activate Premium Demo";
-  $("membershipBadge").textContent = isPremium() ? "👑 EVENTSPOT PREMIUM MEMBER" : "";
-  if (isPremium()) $("premiumConfirmation").textContent = "Premium demo is active for this account. No payment was taken.";
-}
-$("premiumBtn").addEventListener("click", () => {
-  if (!currentUser) { alert("Create an account first."); location.hash = "account"; return; }
-  currentUser.premium = !currentUser.premium; users = users.map(user => user.email === currentUser.email ? currentUser : user);
-  saveData("users", users); saveData("currentUser", currentUser);
-  $("premiumConfirmation").textContent = isPremium() ? "Premium demo activated successfully. No payment was taken." : "Premium demo deactivated.";
-  updateAccount(); updateAdmin(); displayEvents();
-});
-$("bookEventBtn").addEventListener("click", () => {
-  if (!currentUser) { alert("Create an account before booking."); location.hash = "account"; return; }
-  $("eventModal").classList.remove("show"); $("ticketType").value = "Regular"; $("ticketQuantity").value = 1; $("ticketModal").classList.add("show"); updateBookingTotal();
-});
-$("closeTicketModal").onclick = () => $("ticketModal").classList.remove("show");
-function getBookingCalculation() {
-  if (!selectedEvent) return null;
-  const type = $("ticketType").value, quantity = Math.min(10, Math.max(1, Number($("ticketQuantity").value) || 1));
-  const subtotal = selectedEvent.prices[type] * quantity, discount = isPremium() && type !== "Free" ? Math.round(subtotal * 0.10) : 0;
-  return { type, quantity, subtotal, discount, total: subtotal - discount };
-}
-function updateBookingTotal() { const calc = getBookingCalculation(); if (!calc) return; $("bookingTotal").textContent = `Total: ${money(calc.total)}` + (calc.discount ? ` (Premium discount: ${money(calc.discount)})` : ""); }
-$("ticketType").addEventListener("change", updateBookingTotal); $("ticketQuantity").addEventListener("input", updateBookingTotal);
-$("confirmBookingBtn").addEventListener("click", () => {
-  if (!currentUser || !selectedEvent) return; const calc = getBookingCalculation();
-  const booking = { reference: makeID(), eventId: selectedEvent.id, eventName: selectedEvent.name, userName: currentUser.name, userEmail: currentUser.email, quantity: calc.quantity, ticketType: calc.type, subtotal: calc.subtotal, discount: calc.discount, total: calc.total, date: new Date().toISOString(), status: "Confirmed" };
-  bookings.push(booking); saveData("bookings", bookings); $("ticketModal").classList.remove("show");
-  $("ticketDetails").innerHTML = `<div class="admin-panel"><h3>${escapeHTML(booking.eventName)}</h3><p>Reference: ${escapeHTML(booking.reference)}</p><p>Name: ${escapeHTML(booking.userName)}</p><p>Ticket: ${escapeHTML(booking.ticketType)}</p><p>Quantity: ${booking.quantity}</p><p>Total: ${money(booking.total)}</p><p>Status: ${escapeHTML(booking.status)}</p></div>`;
-  $("ticketQR").innerHTML = ""; if (window.QRCode) new QRCode($("ticketQR"), { text: booking.reference, width: 150, height: 150 }); else $("ticketQR").textContent = "QR library unavailable. Use your booking reference.";
-  currentTicket = booking; $("ticketDisplayModal").classList.add("show"); displayBookings(); updateAdmin(); displayEvents();
-});
-$("closeDisplayTicketModal").onclick = () => $("ticketDisplayModal").classList.remove("show"); $("printTicketBtn").onclick = () => window.print();
-function displayBookings() { const mine = currentUser ? bookings.filter(b => b.userEmail === currentUser.email) : []; $("bookingList").innerHTML = mine.map(booking => `<div class="admin-panel"><h3>${escapeHTML(booking.eventName)}</h3><p>Reference: ${escapeHTML(booking.reference)}</p><p>${escapeHTML(booking.ticketType)} × ${booking.quantity}</p><p>Total: ${money(booking.total)}</p><p>Status: ${escapeHTML(booking.status)}</p></div>`).join("") || "<p>No bookings yet.</p>"; }
-$("createEventBtn").addEventListener("click", () => {
-  if (!currentUser) { alert("Create an account first."); location.hash = "account"; return; }
-  const name = $("eventName").value.trim(), locationText = $("eventLocation").value.trim(), date = $("eventDate").value, description = $("eventDescription").value.trim(), price = Math.max(0, Number($("eventPrice").value) || 0);
-  if (!name || !locationText || !date || !description) { alert("Complete all required event details."); return; }
-  if (date < futureDate(0)) { alert("Choose a future event date."); return; }
-  events.push({ id: makeID(), name, location: locationText, date, category: $("eventCategory").value, description, image: $("eventImage").value.trim() || "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=900", prices: { Free: 0, Regular: price, VIP: Math.round(price * 2) }, approved: false, premiumOnly: false, organizer: currentUser.email });
-  saveData("events", events); $("organizerMessage").textContent = "Your event has been submitted for admin approval.";
-  ["eventName", "eventLocation", "eventDate", "eventDescription", "eventPrice", "eventImage"].forEach(id => $(id).value = ""); updateAdmin();
-});
-$("postBtn").addEventListener("click", () => {
-  if (!currentUser) { alert("Create an account to post."); location.hash = "account"; return; }
-  const content = $("postInput").value.trim(); if (!content) return;
-  posts.unshift({ id: makeID(), name: currentUser.name, email: currentUser.email, content, date: new Date().toISOString() });
-  saveData("posts", posts); $("postInput").value = ""; displayPosts(); updateAdmin();
-});
-function displayPosts() { $("communityPosts").innerHTML = posts.map(post => `<div><strong>${escapeHTML(post.name)}</strong><p>${escapeHTML(post.content)}</p><small>${new Date(post.date).toLocaleString()}</small></div>`).join("") || "<p>No community posts yet.</p>"; }
-function updateAdmin() {
-  $("adminNav").hidden = !isAdmin(); $("admin").hidden = !isAdmin(); if (!isAdmin()) return;
-  const premiumUsers = users.filter(u => u.premium);
-  $("adminStats").innerHTML = `<div class="admin-stat">Events<strong>${events.length}</strong></div><div class="admin-stat">Bookings<strong>${bookings.length}</strong></div><div class="admin-stat">Users<strong>${users.length}</strong></div><div class="admin-stat">Premium<strong>${premiumUsers.length}</strong></div><div class="admin-stat">Posts<strong>${posts.length}</strong></div><div class="admin-stat">Pending<strong>${events.filter(e => !e.approved).length}</strong></div>`;
-  $("adminEventList").innerHTML = events.map(event => `<div class="admin-panel"><strong>${escapeHTML(event.name)}</strong><p>${escapeHTML(event.location)}</p><p>${event.approved ? "Approved" : "Pending approval"}</p><button class="btn secondary" data-delete-event="${escapeHTML(event.id)}">Delete</button>${event.approved ? "" : `<button class="btn primary" data-approve-event="${escapeHTML(event.id)}">Approve</button>`}</div>`).join("") || "<p>No events.</p>";
-  const pending = events.filter(e => !e.approved);
-  $("pendingEventList").innerHTML = pending.map(event => `<div class="admin-panel"><strong>${escapeHTML(event.name)}</strong><p>Organizer: ${escapeHTML(event.organizer || "Unknown")}</p><button class="btn primary" data-approve-event="${escapeHTML(event.id)}">Approve Event</button></div>`).join("") || "<p>No pending events.</p>";
-  $("adminBookingList").innerHTML = bookings.map(booking => `<div class="admin-panel"><strong>${escapeHTML(booking.eventName)}</strong><p>${escapeHTML(booking.reference)}</p><p>${escapeHTML(booking.userEmail)}</p><p>${money(booking.total)}</p><p>Status: ${escapeHTML(booking.status)}</p></div>`).join("") || "<p>No bookings.</p>";
-  displayAdminUsers(); displayAdminPremium(); displayAdminPosts();
-}
-$("admin").addEventListener("click", e => {
-  if (!isAdmin()) return;
-  const approve = e.target.closest("[data-approve-event]"), remove = e.target.closest("[data-delete-event]"), deletePost = e.target.closest("[data-delete-post]"), suspend = e.target.closest("[data-suspend-user]");
-  if (approve) { const event = events.find(e => e.id === approve.dataset.approveEvent); if (event) event.approved = true; saveData("events", events); updateAdmin(); displayEvents(); displayCalendar(); }
-  if (remove) { events = events.filter(e => e.id !== remove.dataset.deleteEvent); saveData("events", events); updateAdmin(); displayEvents(); displayCalendar(); }
-  if (deletePost) { posts = posts.filter(p => p.id !== deletePost.dataset.deletePost); saveData("posts", posts); updateAdmin(); displayPosts(); }
-  if (suspend) { const user = users.find(u => u.email === suspend.dataset.suspendUser); if (user && user.email !== ADMIN_EMAIL) { user.suspended = !user.suspended; saveData("users", users); displayAdminUsers(); } }
-});
-function displayAdminUsers() {
-  const query = $("adminUserSearch").value.toLowerCase(), filtered = users.filter(user => user.name.toLowerCase().includes(query) || user.email.toLowerCase().includes(query));
-  $("adminUserList").innerHTML = filtered.map(user => `<div class="admin-panel"><strong>${escapeHTML(user.name)}</strong><p>${escapeHTML(user.email)}</p><p>${user.premium ? "👑 Premium" : "Free"}</p><p>${user.suspended ? "Suspended" : "Active"}</p>${user.email === ADMIN_EMAIL ? "" : `<button class="btn secondary" data-suspend-user="${escapeHTML(user.email)}">${user.suspended ? "Restore Account" : "Suspend Account"}</button>`}</div>`).join("") || "<p>No users found.</p>";
-}
-$("adminUserSearch").addEventListener("input", displayAdminUsers);
-function displayAdminPremium() { const premiumUsers = users.filter(user => user.premium); $("adminPremiumList").innerHTML = premiumUsers.map(user => `<div class="admin-panel">👑 ${escapeHTML(user.name)}<p>${escapeHTML(user.email)}</p></div>`).join("") || "<p>No Premium members yet.</p>"; }
-function displayAdminPosts() { $("adminPostList").innerHTML = posts.map(post => `<div class="admin-panel"><strong>${escapeHTML(post.name)}</strong><p>${escapeHTML(post.content)}</p><button class="btn secondary" data-delete-post="${escapeHTML(post.id)}">Delete Post</button></div>`).join("") || "<p>No posts.</p>"; }
-$("lookupBookingBtn").addEventListener("click", () => {
-  if (!isAdmin()) return; const reference = $("adminReference").value.trim().toUpperCase(), booking = bookings.find(b => b.reference.toUpperCase() === reference);
-  $("adminResult").innerHTML = booking ? `<div class="admin-panel"><h3>${escapeHTML(booking.eventName)}</h3><p>${escapeHTML(booking.userEmail)}</p><p>${escapeHTML(booking.reference)}</p><p>${money(booking.total)}</p><p>${escapeHTML(booking.status)}</p></div>` : "<p>Booking not found.</p>";
-});
-function refreshEverything() { displayEvents(); displayFavorites(); displayCalendar(); displayPosts(); updateAccount(); updateAdmin(); }
-refreshEverything();
-if (!window.QRCode) { const script = document.createElement("script"); script.src = "https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"; document.head.appendChild(script); }
+let events = JSON.parse(localStorage.getItem("es_events")||"null") || starterEvents;
+let rooms = JSON.parse(localStorage.getItem("es_rooms")||"null") || [
+{id:101,name:"Weekend Sniper Scrims",game:"Call of Duty Mobile",platform:"Mobile",mode:"Multiplayer",code:"Ask host after joining",password:"",fee:"Free",prize:"Bragging rights",slots:10,time:"2027-01-10T18:00",rules:"Friendly scrims. Respect all players.",host:"Community Host",joined:2},
+{id:102,name:"Battle Royale Squad Night",game:"PUBG Mobile",platform:"Mobile",mode:"Squads",code:"Shared with confirmed players",password:"",fee:"Free",prize:"Community shoutout",slots:20,time:"2027-01-12T19:00",rules:"Play fair and follow game rules.",host:"Community Host",joined:5}
+];
+let posts = JSON.parse(localStorage.getItem("es_posts")||"null") || [{id:1,text:"Welcome to the EVENTSPOT community. Share your events and find your next squad.",author:"EVENTSPOT Team",date:new Date().toLocaleDateString()}];
+let saved = JSON.parse(localStorage.getItem("es_saved")||"[]");
+let currentUser = JSON.parse(localStorage.getItem("es_user")||"null");
+let premium = localStorage.getItem("es_premium")==="true";
+let pending = JSON.parse(localStorage.getItem("es_pending")||"[]");
+function persist(){localStorage.setItem("es_events",JSON.stringify(events));localStorage.setItem("es_rooms",JSON.stringify(rooms));localStorage.setItem("es_posts",JSON.stringify(posts));localStorage.setItem("es_saved",JSON.stringify(saved));localStorage.setItem("es_pending",JSON.stringify(pending));}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function fmtDate(s){if(!s)return "Date to be announced";let d=new Date(s);return isNaN(d)?"Date to be announced":d.toLocaleString();}
+function renderEvents(){let q=document.getElementById("eventSearch").value.toLowerCase(),cat=document.getElementById("eventCategory").value,loc=document.getElementById("eventLocation").value;let list=events.filter(e=>e.approved&&(!q||e.name.toLowerCase().includes(q)||e.description.toLowerCase().includes(q))&&(!cat||e.category===cat)&&(!loc||e.location.toLowerCase().includes(loc.toLowerCase())));document.getElementById("events").innerHTML=list.length?list.map(e=>`<article class="card event-card"><span class="tag">${esc(e.category)}</span><h3>${esc(e.name)}</h3><div class="meta">📍 ${esc(e.location)} · ${esc(fmtDate(e.date))}</div><p>${esc(e.description)}</p><div class="bottom"><strong>${esc(e.price||"See details")}</strong><button class="small-btn primary" onclick="showEvent(${e.id})">View details</button></div></article>`).join(""):'<div class="empty">No events match your search yet.</div>';document.getElementById("eventCount").textContent=events.filter(e=>e.approved).length;}
+function showEvent(id){let e=events.find(x=>x.id===id);if(!e)return;document.getElementById("detailTitle").textContent=e.name;document.getElementById("detailBody").innerHTML=`<p class="muted">${esc(e.category)} · ${esc(e.location)} · ${esc(fmtDate(e.date))}</p><p>${esc(e.description)}</p><p><b>Price:</b> ${esc(e.price||"Not listed")}</p>${e.link?`<p><a style="color:var(--blue)" href="${esc(e.link)}" target="_blank" rel="noopener">Open event link</a></p>`:""}<button class="btn" onclick="toggleSaved(${e.id})">${saved.includes(e.id)?"Remove saved event":"Save event"}</button>`;openModal("detailModal");}
+function toggleSaved(id){saved=saved.includes(id)?saved.filter(x=>x!==id):[...saved,id];persist();renderCalendar();closeModal("detailModal");}
+function renderCalendar(){let list=events.filter(e=>saved.includes(e.id));document.getElementById("calendarList").innerHTML=list.length?list.map(e=>`<div class="card"><span class="tag">${esc(e.category)}</span><h3>${esc(e.name)}</h3><p>${esc(fmtDate(e.date))} · ${esc(e.location)}</p><button class="small-btn" onclick="toggleSaved(${e.id})">Remove</button></div>`).join(""):'<div class="empty">No saved events yet. Save an event from Discover.</div>';}
+function submitEvent(){let name=document.getElementById("newEventName").value.trim();if(!name){alert("Enter an event name first.");return;}pending.push({id:Date.now(),name,category:document.getElementById("newEventCategory").value,location:document.getElementById("newEventLocation").value||"Online",date:document.getElementById("newEventDate").value,price:document.getElementById("newEventPrice").value||"Not listed",link:document.getElementById("newEventLink").value,description:"Submitted by a community member.",approved:false});persist();document.getElementById("eventFormWrap").classList.add("hidden");alert("Event submitted for review in this demo.");renderAdmin();}
+function renderRooms(){let q=document.getElementById("roomSearch").value.toLowerCase(),plat=document.getElementById("roomPlatform").value,game=document.getElementById("roomGame").value;let list=rooms.filter(r=>(!q||(r.name+" "+r.game).toLowerCase().includes(q))&&(!plat||r.platform===plat)&&(!game||r.game===game));document.getElementById("rooms").innerHTML=list.length?list.map(r=>`<article class="card"><div class="row"><span class="tag red">${esc(r.game)}</span><span class="pill">${esc(r.platform)}</span></div><h3>${esc(r.name)}</h3><p>${esc(r.mode||"Game room")} · ${esc(fmtDate(r.time))}</p><div class="row"><div><div class="muted" style="font-size:10px">ENTRY FEE</div><strong>${esc(r.fee||"Not listed")}</strong></div><div><div class="muted" style="font-size:10px">REWARD</div><strong class="price" style="font-size:16px">${esc(r.prize||"Not listed")}</strong></div></div><p>${esc(r.joined)} / ${esc(r.slots)} players · Host: ${esc(r.host)}</p><div class="bottom"><span class="pill">${r.joined>=r.slots?"Full":"Slots available"}</span><button class="small-btn blue" ${r.joined>=r.slots?"disabled":""} onclick="joinRoom(${r.id})">View / Join</button></div></article>`).join(""):'<div class="empty">No gaming rooms found. Host the first one.</div>';document.getElementById("roomCount").textContent=rooms.length;}
+function openRoomForm(){if(!currentUser){alert("Create a demo profile first in My Account.");location.hash="#account";return;}openModal("roomModal");}
+function createRoom(){let name=document.getElementById("roomName").value.trim();if(!name){alert("Add a room name.");return;}rooms.unshift({id:Date.now(),name,game:document.getElementById("hostGame").value,platform:document.getElementById("hostPlatform").value,mode:document.getElementById("roomMode").value,code:document.getElementById("roomCode").value,password:document.getElementById("roomPassword").value,fee:document.getElementById("roomFee").value||"Free",prize:document.getElementById("roomPrize").value||"Not listed",slots:Math.max(2,Number(document.getElementById("roomSlots").value)||10),time:document.getElementById("roomTime").value,rules:document.getElementById("roomRules").value,host:currentUser.name,joined:0});persist();renderRooms();renderAdmin();closeModal("roomModal");alert("Room published in this browser demo. Share the EVENTSPOT page with players.");}
+function joinRoom(id){let r=rooms.find(x=>x.id===id);if(!r)return;document.getElementById("detailTitle").textContent=r.name;document.getElementById("detailBody").innerHTML=`<p><b>${esc(r.game)}</b> · ${esc(r.platform)} · ${esc(r.mode)}</p><p><b>Entry fee:</b> ${esc(r.fee)}</p><p><b>Reward:</b> ${esc(r.prize)}</p><p><b>Host:</b> ${esc(r.host)}</p><p><b>Room ID / code:</b> ${esc(r.code||"Host has not added it yet")}</p><p><b>Rules:</b> ${esc(r.rules||"Ask host for rules.")}</p><div class="notice">This is a demo listing. No payment is collected and joining here does not reserve a real game slot. Contact the host through a safe channel and verify all details with a trusted adult before any transaction.</div><button class="btn" onclick="alert('Demo only: no real reservation or payment was made.')">Request to join (demo)</button>`;openModal("detailModal");}
+function addPost(){if(!currentUser){alert("Create a demo profile first.");location.hash="#account";return;}let t=document.getElementById("postText").value.trim();if(!t)return;posts.unshift({id:Date.now(),text:t,author:currentUser.name,date:new Date().toLocaleDateString()});document.getElementById("postText").value="";persist();renderPosts();}
+function renderPosts(){document.getElementById("posts").innerHTML=posts.map(p=>`<div class="card"><div class="profile-line"><div class="avatar">${esc(p.author[0]||"E").toUpperCase()}</div><div><b>${esc(p.author)}</b><div class="muted" style="font-size:11px">${esc(p.date)}</div></div></div><p>${esc(p.text)}</p></div>`).join("");document.getElementById("postCount").textContent=posts.length;}
+function saveAccount(){let name=document.getElementById("userName").value.trim(),email=document.getElementById("userEmail").value.trim();if(!name||!email||!email.includes("@")){alert("Enter a name and valid email.");return;}currentUser={name,email};localStorage.setItem("es_user",JSON.stringify(currentUser));renderAccount();}
+function logout(){currentUser=null;localStorage.removeItem("es_user");renderAccount();}
+function renderAccount(){let logged=!!currentUser;document.getElementById("accountForm").classList.toggle("hidden",logged);document.getElementById("accountBtn").classList.toggle("hidden",logged);document.getElementById("logoutBtn").classList.toggle("hidden",!logged);document.getElementById("profile").innerHTML=logged?`<div class="profile-line"><div class="avatar">${esc(currentUser.name[0]).toUpperCase()}</div><div><b>${esc(currentUser.name)}</b><div class="muted">${esc(currentUser.email)}</div>${premium?'<span class="tag gold">Premium demo</span>':'<span class="pill">Free member</span>'}</div></div>`:"Create a demo profile to save events, host rooms and post in the community.";document.getElementById("adminNav").classList.toggle("hidden",!logged||currentUser.email.toLowerCase()!==ADMIN_EMAIL.toLowerCase());document.getElementById("admin").classList.toggle("hidden",!logged||currentUser.email.toLowerCase()!==ADMIN_EMAIL.toLowerCase());renderAdmin();}
+function activatePremium(){if(!currentUser){alert("Create a demo profile first.");location.hash="#account";return;}premium=!premium;localStorage.setItem("es_premium",String(premium));document.getElementById("premiumStatus").textContent=premium?"Premium preview active":"Free member";renderAccount();}
+function renderAdmin(){let isAdmin=currentUser&&currentUser.email.toLowerCase()===ADMIN_EMAIL.toLowerCase();if(!isAdmin)return;document.getElementById("pendingEvents").innerHTML=pending.length?pending.map(e=>`<p>${esc(e.name)} <button class="small-btn" onclick="approveEvent(${e.id})">Approve</button></p>`).join(""):"<p class='muted'>No pending events.</p>";document.getElementById("adminRooms").innerHTML=rooms.map(r=>`<p>${esc(r.name)} <button class="small-btn" onclick="deleteRoom(${r.id})">Delete</button></p>`).join("")||"<p class='muted'>No rooms.</p>";document.getElementById("adminPosts").innerHTML=posts.map(p=>`<p>${esc(p.author)}: ${esc(p.text.slice(0,55))} <button class="small-btn" onclick="deletePost(${p.id})">Delete</button></p>`).join("")||"<p class='muted'>No posts.</p>";}
+function approveEvent(id){let e=pending.find(x=>x.id===id);if(!e)return;e.approved=true;events.unshift(e);pending=pending.filter(x=>x.id!==id);persist();renderEvents();renderAdmin();}
+function deleteRoom(id){rooms=rooms.filter(r=>r.id!==id);persist();renderRooms();renderAdmin();}
+function deletePost(id){posts=posts.filter(p=>p.id!==id);persist();renderPosts();renderAdmin();}
+function openModal(id){document.getElementById(id).classList.add("open")}function closeModal(id){document.getElementById(id).classList.remove("open")}
+document.querySelectorAll(".modal").forEach(m=>m.addEventListener("click",e=>{if(e.target===m)m.classList.remove("open")}));
+function init(){renderEvents();renderRooms();renderCalendar();renderPosts();renderAccount();document.getElementById("premiumStatus").textContent=premium?"Premium preview active":"Free member";}
+init();
 </script>
 </body>
-</html>
+</html
