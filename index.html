@@ -58,3 +58,12 @@ function drawChips(){$("categoryChips").innerHTML=categories.map(c=>`<button cla
 function setCategory(c){activeCategory=c;drawChips();renderEvents()}
 function renderEvents(){const q=$("eventSearch").value.toLowerCase(),mode=$("locationMode").value,county=$("county").value,town=$("town").value.toLowerCase(),free=$("freeOnly").checked;const list=events.filter(e=>e.approved&&(!q||(e.name+" "+e.description).toLowerCase().includes(q))&&(activeCategory==="All"||e.category===activeCategory)&&(!free||Number(e.price)===0)&&(mode==="Worldwide"||(mode==="Online"&&e.location==="Online")||(mode==="Kenya"&&e.location==="Kenya"))&&(!county||e.county===county)&&(!town||(e.town||"").toLowerCase().includes(town)));$("events").innerHTML=list.length?list.map(e=>`<article class="card event-card"><span class="tag">${esc(e.category)}</span><h3>${esc(e.name)}</h3><div class="meta">${esc(e.location)} · ${esc(e.county||"")} ${esc(e.town||"")} · ${esc(e.date||"Date TBA")}</div><p class="muted">${esc(e.description)}</p><div class="bottom row"><b>${Number(e.price)===0?"Free":"KSh "+Number(e.price).toLocaleString()}</b><button class="small-btn" data-event="${e.id}">View details</button></div></article>`).join(""):'<div class="empty">No events match those filters.</div>';$("eventCount").textContent=events.filter(e=>e.approved).length}
 function showEvent(id){const e=events.find(x=>x.id===Number(id));if(!e)return;const price=Number(e.price)||0;$("detailTitle").textContent=e.name;$("detailBody").innerHTML=`<p class="muted">${esc(e.category)} · ${esc(e.location)} · ${esc(e.date||"Date TBA")}</p><p>${esc(e.description)}</p><div class="notice">Free tickets provide general entry only. Food, drinks and optional extras may cost extra. Organisers set all ticket prices and must confirm and deliver advertised benefits.</div><div class="card"><b>Free</b><p class="muted">General/crowded areas. No reserved viewing area.</p><b>Regular</b><p class="muted">Organiser-set price. EVENTSPOT commission concept: 5%; organiser share 95% before payment provider fees.</p><b>V
+{
+  "name": "EVENTSPOT",
+  "short_name": "EVENTSPOT",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#080d18",
+  "theme_color": "#080d18",
+  "icons": [{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}]
+}
