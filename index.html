@@ -1,1 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080d18">
+<title>EVENTSPOT</title>
+<style>
+:root{--bg:#080d18;--panel:#111a2b;--panel2:#172238;--red:#f04452;--blue:#54c9ff;--white:#f7f9ff;--muted:#9eacc4;--gold:#f6c85f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font-family:Inter,Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:12px 16px;font-weight:800;background:var(--red);color:white}button.secondary{background:var(--panel2);border:1px solid #2a3953}button:disabled{opacity:.5;cursor:not-allowed}input,select,textarea{width:100%;padding:13px;border-radius:11px;border:1px solid #30405c;background:#0b1424;color:white;margin:6px 0 12px}label{font-size:13px;color:#c6d1e3}.muted{color:var(--muted)}.hidden{display:none!important}.wrap{max-width:1100px;margin:auto;padding:18px}.brand{font-weight:950;font-size:25px;letter-spacing:1px}.brand span{color:var(--red)}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px;border-bottom:1px solid #243149;position:sticky;top:0;background:#080d18ee;z-index:5}.nav{display:flex;gap:8px;overflow:auto;padding:12px 18px;max-width:1100px;margin:auto}.nav button{white-space:nowrap;background:var(--panel);color:#dce6f6}.nav button.active{background:var(--red);color:white}.panel,.card{background:var(--panel);border:1px solid #263650;border-radius:18px;padding:18px;margin:12px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}.hero{padding:30px 20px;border-radius:20px;background:linear-gradient(120deg,#172238,#301a2a);margin:15px 0}.hero h1{font-size:clamp(28px,5vw,48px);margin:8px 0}.tag{display:inline-block;padding:5px 9px;border-radius:20px;background:#263650;color:var(--blue);font-size:12px;font-weight:800}.price{color:var(--gold);font-weight:900}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.small{font-size:12px}.notice{padding:12px;border-radius:12px;background:#19283d;color:#cbd8eb;font-size:13px}.danger{color:#ff8992}.success{color:#7ce0ad}.section-title{margin:24px 0 8px}.login{min-height:100vh;display:grid;place-items:center;padding:18px}.loginbox{width:min(440px,100%);padding:26px;background:var(--panel);border:1px solid #30405c;border-radius:22px}.loginbox h1{margin:8px 0}.footer{padding:25px 0;color:var(--muted);font-size:12px;text-align:center}.tabscreen{display:none}.tabscreen.active{display:block}a{color:var(--blue)}.ticket-qr{display:grid;place-items:center;background:#fff;border-radius:12px;padding:12px;width:max-content;max-width:100%;margin:12px 0}.ticket-qr canvas,.ticket-qr img{max-width:100%;height:auto}.ticket-card{border:1px solid #30405c;background:#0c1627;border-radius:14px;padding:15px;margin:12px 0}.ticket-actions{display:flex;gap:8px;flex-wrap:wrap}.modal{position:fixed;inset:0;background:#000b;z-index:20;display:grid;place-items:center;padding:16px}.modal-box{width:min(520px,100%);max-height:90vh;overflow:auto;background:var(--panel);border:1px solid #40516e;border-radius:20px;padding:20px}.modal-box h2{margin-top:0}@media(max-width:600px){.top{align-items:flex-start}.top .muted{display:none}.wrap{padding:12px}.nav{padding:10px 12px}.row.mobile-stack{align-items:flex-start;flex-direction:column}}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+</head>
+<body>
+<div id="app">
+<header class="top">
+  <div><div class="brand">EVENT<span>SPOT</span></div><div class="muted small">Discover what's happening</div></div>
+  <div class="row"><span id="hello" class="muted small"></span><button class="secondary" id="logoutBtn">Log out</button></div>
+</header>
+<nav class="nav" id="nav">
+  <button class="active" data-tab="home">Home</button><button data-tab="explore">Explore</button><button data-tab="create">Create event</button><button data-tab="rooms">Gaming rooms</button><button data-tab="community">Community</button><button data-tab="saved">Saved</button><button data-tab="tickets">My Tickets</button><button data-tab="premium">Premium</button><button data-tab="account">Account</button><button data-tab="admin">Admin</button>
+</nav>
+<main class="wrap">
+<section id="home" class="tabscreen active">
+  <div class="hero"><span class="tag">EVENT DISCOVERY</span><h1>Find your next experience.</h1><p class="muted">Explore tournaments, concerts, festivals, sports and community events.</p><button data-go="explore">Explore events</button></div>
+  <div class="grid">
+    <div class="card"><h3>🌍 Discover worldwide</h3><p class="muted">Browse events in Kenya or online.</p></div>
+    <div class="card"><h3>🎮 Gaming rooms</h3><p class="muted">Find community-hosted game rooms.</p></div>
+    <div class="card"><h3>⭐ EVENTSPOT Premium</h3><p class="muted">Unlock the demo premium badge and profile theme.</p><button data-go="premium" class="secondary">View Premium</button></div>
+  </div>
+  <h2 class="section-title">Featured events</h2><div id="featuredEvents" class="grid"></div>
+</section>
 
+<section id="explore" class="tabscreen">
+  <h1>Explore events</h1>
+  <div class="panel">
+    <input id="searchEvents" placeholder="Search events or locations">
+    <div class="grid">
+      <div><label>Location</label><select id="locationFilter"><option value="">Everywhere</option><option>Kenya</option><option>Online</option><option>Worldwide</option></select></div>
+      <div><label>County</label><select id="countyFilter"><option value="">All counties</option></select></div>
+      <div><label>Category</label><select id="categoryFilter"><option value="">All categories</option><option>Tournaments</option><option>Festivals</option><option>Concerts</option><option>Sports</option><option>Community</option></select></div>
+    </div>
+    <label><input id="freeFilter" type="checkbox" style="width:auto;margin-right:8px">Free events only</label>
+  </div>
+  <div id="eventList" class="grid"></div>
+</section>
+
+<section id="create" class="tabscreen">
+  <h1>Create an event</h1>
+  <div class="panel">
+    <form id="eventForm">
+      <label>Event name</label><input id="eventName" required maxlength="70" placeholder="Event name">
+      <div class="grid"><div><label>Category</label><select id="eventCategory"><option>Tournaments</option><option>Festivals</option><option>Concerts</option><option>Sports</option><option>Community</option></select></div><div><label>Location type</label><select id="eventLocation"><option>Kenya</option><option>Online</option><option>Worldwide</option></select></div></div>
+      <div class="grid"><div><label>Town / venue</label><input id="eventTown" placeholder="Town or online"></div><div><label>County</label><select id="eventCounty"><option value="">Select county</option></select></div></div>
+      <label>Date</label><input id="eventDate" type="date">
+      <div class="grid"><div><label>Regular ticket price (KSh, 0 for free)</label><input id="eventPrice" type="number" min="0" value="0"></div><div><label>VIP ticket price (KSh, optional)</label><input id="eventVipPrice" type="number" min="0" placeholder="Leave blank if unavailable"></div></div>
+      <label>Description</label><textarea id="eventDescription" rows="3" placeholder="Tell people about the event"></textarea>
+      <button type="submit">Submit event</button>
+    </form>
+    <p class="notice">Submissions are stored as pending on this device only. They are not published to other users.</p>
+    <p class="notice">Regular tickets carry a 5% EVENTSPOT demo commission and VIP tickets 20%. The customer pays the listed price. This is only a displayed estimate, not a live payout calculation.</p>
+  </div>
+</section>
+
+<section id="rooms" class="tabscreen">
+  <h1>Gaming rooms</h1><p class="muted">Community room listings. Room access details are demo information only.</p>
+  <div id="roomList" class="grid"></div>
+  <div class="notice">For CODM and other games, room hosts must follow each game's rules. EVENTSPOT does not create or verify game rooms.</div>
+</section>
+
+<section id="community" class="tabscreen">
+  <h1>Community</h1>
+  <div class="panel"><form id="postForm"><label>Share something with the community</label><textarea id="postText" rows="3" maxlength="400" required placeholder="Write a post..."></textarea><button>Post</button></form></div>
+  <div id="posts"></div>
+</section>
+
+<section id="saved" class="tabscreen"><h1>Saved events</h1><div id="savedList" class="grid"></div></section>
+<section id="tickets" class="tabscreen"><h1>My Tickets</h1><p class="muted">Your demo bookings and ticket QR codes appear here on this device.</p><div id="ticketList"></div></section>
+
+<section id="premium" class="tabscreen">
+  <h1>EVENTSPOT Premium <span class="tag">DEMO</span></h1>
+  <div class="panel"><h2>Premium profile badge</h2><p class="muted">Demo benefits: a Premium badge on your account and a highlighted profile style.</p><p class="price">Demo activation is free</p><button id="premiumBtn">Activate demo Premium</button><p id="premiumStatus" class="success"></p><p class="notice">This is not a real purchase and does not process payments.</p></div>
+</section>
+
+<section id="account" class="tabscreen">
+  <h1>Your account</h1>
+  <div id="accountGuest" class="panel">
+    <h2>Sign in or create your demo profile</h2>
+    <p class="muted">You can explore EVENTSPOT without signing in. Sign in here to use your profile name for community posts and keep your demo tickets under your profile.</p>
+    <form id="loginForm">
+      <label for="displayName">Display name</label><input id="displayName" maxlength="24" placeholder="Your name or gaming alias" required>
+      <label for="email">Email address</label><input id="email" type="email" autocomplete="email" placeholder="you@gmail.com" required>
+      <button type="submit">Sign in</button>
+    </form>
+    <p id="loginError" class="danger small" role="alert"></p>
+    <p class="notice">Demo sign-in only. Any valid email format is accepted. No verification email is sent and no Google, Yahoo or Apple account is connected.</p>
+  </div>
+  <div id="accountMember" class="panel hidden">
+    <p id="accountName"></p><p id="accountEmail" class="muted"></p><p id="accountPremium"></p>
+    <button class="secondary" id="accountLogout">Log out</button>
+  </div>
+</section>
+
+<section id="admin" class="tabscreen"><h1>Admin</h1><div class="notice">Admin tools are disabled until secure server-side authentication and permissions are connected. A browser-only email check is not secure.</div></section>
+<div class="footer">EVENTSPOT demo • Privacy Policy • Terms • Community Guidelines • Support<br>Demo data stays in this browser on this device.</div>
+</main>
+</div>
+
+<div id="bookingModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="bookingTitle">
+ <div class="modal-box">
+  <div class="row"><h2 id="bookingTitle">Book tickets</h2><button type="button" class="secondary" id="closeBooking">Close</button></div>
+  <p id="bookingEventName" class="muted"></p>
+  <form id="bookingForm">
+   <label>Ticket type</label><select id="ticketType"></select>
+   <label>Quantity</label><input id="ticketQuantity" type="number" min="1" max="10" value="1" required>
+   <div class="panel"><div class="row"><span>Price per ticket</span><strong id="unitPrice">FREE</strong></div><div class="row"><span>Total</span><strong id="bookingTotal" class="price">FREE</strong></div></div>
+   <p class="notice">This creates a local demo order only. No payment is taken. Paid demo orders are NOT paid tickets and cannot be used for entry.</p>
+   <button type="submit" id="confirmBooking">Create demo order</button>
+  </form>
+  <p id="bookingMessage" class="small"></p>
+ </div>
+</div>
+
+<script>
+(() => {
+"use strict";
+const $ = id => document.getElementById(id);
+const counties = ["Baringo","Bomet","Bungoma","Busia","Elgeyo-Marakwet","Embu","Garissa","Homa Bay","Isiolo","Kajiado","Kakamega","Kericho","Kiambu","Kilifi","Kirinyaga","Kisii","Kisumu","Kitui","Kwale","Laikipia","Lamu","Machakos","Makueni","Mandera","Marsabit","Meru","Migori","Mombasa","Murang'a","Nairobi","Nakuru","Nandi","Narok","Nyamira","Nyandarua","Nyeri","Samburu","Siaya","Taita-Taveta","Tana River","Tharaka-Nithi","Trans Nzoia","Turkana","Uasin Gishu","Vihiga","Wajir","West Pokot"];
+const read = (key, fallback) => {try{return JSON.parse(localStorage.getItem("eventspot_"+key)) ?? fallback}catch{return fallback}};
+const write = (key, value) => localStorage.setItem("eventspot_"+key, JSON.stringify(value));
+let profile = read("profile", null);
+let events = read("events", [
+{id:1,name:"Community CODM Scrims",category:"Tournaments",location:"Online",town:"Online",county:"",date:"",price:0,vipPrice:null,description:"Friendly community practice rooms."},
+{id:2,name:"Nairobi Community Festival",category:"Festivals",location:"Kenya",town:"Nairobi",county:"Nairobi",date:"",price:500,vipPrice:1000,description:"A sample local community event."},
+{id:3,name:"Weekend Football Meetup",category:"Sports",location:"Kenya",town:"Kisumu",county:"Kisumu",date:"",price:0,vipPrice:null,description:"A sample free sports meetup."}
+]);
+let saved = read("saved", []);
+let posts = read("posts", []);
+let premium = read("premium", false);
+let tickets = read("tickets", []);
+let rooms = read("rooms", [{id:1,name:"AVIXCODM Community Room",game:"Call of Duty: Mobile",host:"AVIXCODM",roomId:"DEMO-ROOM-01",password:"DEMO-PASS"}]);
+let selectedEvent = null;
+
+function escapeHTML(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function startApp(){
+  $("app").classList.remove("hidden");
+  $("accountGuest").classList.toggle("hidden",!!profile);
+  $("accountMember").classList.toggle("hidden",!profile);
+  $("hello").textContent=profile?"Hi, "+profile.name:"Browsing as guest";
+  $("logoutBtn").classList.toggle("hidden",!profile);
+  if(profile){$("accountName").textContent="Display name: "+profile.name;$("accountEmail").textContent="Email: "+profile.email;$("accountPremium").textContent=premium?"⭐ Premium member":"Standard member";}
+  $("premiumBtn").classList.toggle("hidden",premium);
+  $("premiumStatus").textContent=premium?"Premium demo is active on this device.":"";
+  renderAll();
+}
+function logout(){profile=null;localStorage.removeItem("eventspot_profile");startApp();go("account");}
+function go(tab){document.querySelectorAll(".tabscreen").forEach(s=>s.classList.toggle("active",s.id===tab));document.querySelectorAll("#nav button[data-tab]").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));window.scrollTo({top:0,behavior:"smooth"});if(tab==="tickets")renderTickets();}
+function priceFor(ev,type){if(type==="VIP")return Number(ev.vipPrice||0);return Number(ev.price||0);}
+function eventCard(ev){const isSaved=saved.includes(ev.id);const regular=Number(ev.price||0);const vip=Number(ev.vipPrice||0);return `<article class="card"><div class="row"><span class="tag">${escapeHTML(ev.category)}</span><span class="price">${regular===0?"FREE":"KSh "+regular.toLocaleString()}</span></div><h3>${escapeHTML(ev.name)}</h3><p class="muted small">${escapeHTML([ev.town,ev.county,ev.location,ev.date].filter(Boolean).join(" • "))}</p><p>${escapeHTML(ev.description||"No description provided.")}</p><p class="small muted">Regular: ${regular===0?"Free":"KSh "+regular.toLocaleString()}${vip>0?" • VIP: KSh "+vip.toLocaleString():" • VIP not listed"}</p><div class="row mobile-stack"><div class="ticket-actions"><button data-book="${ev.id}">Book / Order ticket</button><button class="secondary" data-save="${ev.id}">${isSaved?"★ Saved":"☆ Save"}</button></div><span class="muted small">${ev.pending?"Pending review":"Event listing"}</span></div><p class="notice small">Ticket benefits and event details must be confirmed by the organiser. Free tickets may not include reserved areas, food or drinks.</p></article>`;}
+function renderEvents(){const q=$("searchEvents").value.toLowerCase();const loc=$("locationFilter").value;const county=$("countyFilter").value;const cat=$("categoryFilter").value;const free=$("freeFilter").checked;const list=events.filter(e=>(!q||(e.name+" "+e.town+" "+e.description).toLowerCase().includes(q))&&(!loc||e.location===loc)&&(!county||e.county===county)&&(!cat||e.category===cat)&&(!free||Number(e.price)===0));$("eventList").innerHTML=list.length?list.map(eventCard).join(""):"<p class='muted'>No events match those filters.</p>";}
+function renderRooms(){$("roomList").innerHTML=rooms.map(r=>`<article class="card"><span class="tag">Hosted by ${escapeHTML(r.host)}</span><h3>${escapeHTML(r.name)}</h3><p class="muted">${escapeHTML(r.game)}</p><p>Room ID: <strong>${escapeHTML(r.roomId)}</strong></p><p>Password: <strong id="pw-${r.id}" class="hidden">${escapeHTML(r.password)}</strong><span id="mask-${r.id}">••••••••</span></p><div class="row"><button class="secondary" data-toggle="${r.id}">Show password</button><button data-copy="${r.id}">Copy ID</button></div></article>`).join("");}
+function renderPosts(){$("posts").innerHTML=posts.slice().reverse().map(p=>`<div class="card"><p>${escapeHTML(p.text)}</p><p class="muted small">Posted by ${escapeHTML(p.by)}</p></div>`).join("")||"<p class='muted'>No community posts yet.</p>";}
+function renderSaved(){$("savedList").innerHTML=events.filter(e=>saved.includes(e.id)).map(eventCard).join("")||"<p class='muted'>You have not saved any events yet.</p>";}
+function renderAll(){renderEvents();$("featuredEvents").innerHTML=events.slice(0,3).map(eventCard).join("");renderRooms();renderPosts();renderSaved();renderTickets();}
+function openBooking(id){selectedEvent=events.find(e=>e.id===Number(id));if(!selectedEvent)return;$("bookingEventName").textContent=selectedEvent.name;$("bookingMessage").textContent="";const options=[{value:"Regular",label:"Regular • "+(priceFor(selectedEvent,"Regular")===0?"Free":"KSh "+priceFor(selectedEvent,"Regular").toLocaleString())}];if(Number(selectedEvent.vipPrice)>0)options.push({value:"VIP",label:"VIP • KSh "+Number(selectedEvent.vipPrice).toLocaleString()});$("ticketType").innerHTML=options.map(o=>`<option value="${o.value}">${o.label}</option>`).join("");updateBookingTotal();$("bookingModal").classList.remove("hidden");}
+function updateBookingTotal(){if(!selectedEvent)return;const type=$("ticketType").value||"Regular";const qty=Math.max(1,Math.min(10,Number($("ticketQuantity").value)||1));$("ticketQuantity").value=qty;const price=priceFor(selectedEvent,type);$("unitPrice").textContent=price===0?"FREE":"KSh "+price.toLocaleString();$("bookingTotal").textContent=price===0?"FREE":"KSh "+(price*qty).toLocaleString();}
+function createBooking(e){e.preventDefault();if(!selectedEvent)return;const type=$("ticketType").value;const qty=Math.max(1,Math.min(10,Number($("ticketQuantity").value)||1));const unit=priceFor(selectedEvent,type);const orderId="ESP-"+Date.now().toString(36).toUpperCase();const created=[];for(let i=0;i<qty;i++){const ticketId="TKT-"+Date.now().toString(36).toUpperCase()+"-"+Math.random().toString(36).slice(2,8).toUpperCase();created.push({id:ticketId,orderId,eventId:selectedEvent.id,eventName:selectedEvent.name,ticketType:type,price:unit,status:unit===0?"DEMO FREE BOOKING":"UNPAID DEMO ORDER",createdAt:new Date().toISOString(),owner:profile?profile.name:"Guest"});}tickets=[...tickets,...created];write("tickets",tickets);$("bookingMessage").textContent=unit===0?"Demo free booking created. It is not a verified admission ticket.":"Demo order created. No payment was taken, so this is not a paid or valid admission ticket."; $("bookingMessage").className="small "+(unit===0?"success":"danger");$("confirmBooking").textContent="Order created";$("confirmBooking").disabled=true;renderTickets();setTimeout(()=>{closeBooking();go("tickets");$("confirmBooking").textContent="Create demo order";$("confirmBooking").disabled=false;},1200);}
+function closeBooking(){$("bookingMobookingModal").classList.add("hidden");selectedEvent=null;}
+function renderTickets(){const host=$("ticketList");if(!host)return;if(!tickets.length){host.innerHTML="<div class='panel muted'>You have no demo tickets yet. Open Explore and book an event to create one.</div>";return;}host.innerHTML=tickets.slice().reverse().map(t=>`<article class="ticket-card"><div class="row mobile-stack"><div><span class="tag">${escapeHTML(t.ticketType)} TICKET</span><h3>${escapeHTML(t.eventName)}</h3><p class="muted small">Ticket ID: ${escapeHTML(t.id)}</p><p class="muted small">Order: ${escapeHTML(t.orderId)}</p><p class="${t.price===0?"success":"danger"} small">${escapeHTML(t.status)}</p><p class="price">${t.price===0?"FREE":"KSh "+Number(t.price).toLocaleString()}</p></div><div class="ticket-qr" id="qr-${escapeHTML(t.id)}"><span class="small" style="color:#111">Preparing QR…</span></div></div><p class="notice small">Demo QR only. It contains a ticket reference and is not connected to a secure scanner or entry-validation system.</p></article>`).join("");tickets.forEach(t=>{const el=$("qr-"+t.id);if(!el)return;el.innerHTML="";if(window.QRCode){new QRCode(el,{text:"EVENTSPOT-DEMO:"+t.id,width:150,height:150,colorDark:"#000000",colorLight:"#ffffff",correctLevel:QRCode.CorrectLevel.M});}else{el.innerHTML="<span style='color:#111;font-size:12px'>QR library unavailable. Reload while online.</span>";}});}
+function enterApp(e){e.preventDefault();const name=$("displayName").value.trim();const email=$("email").value.trim();if(!name||!$("email").checkValidity()){$("loginError").textContent="Enter a display name and a valid email address.";return;}profile={name,email};write("profile",profile);$("loginError").textContent="";startApp();}
+$("loginForm").addEventListener("submit",enterApp);
+$("logoutBtn").addEventListener("click",logout);$("accountLogout").addEventListener("click",logout);
+$("nav").addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(b)go(b.dataset.tab);});
+document.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g)go(g.dataset.go);const book=e.target.closest("[data-book]");if(book)openBooking(book.dataset.book);const s=e.target.closest("[data-save]");if(s){const id=Number(s.dataset.save);saved=saved.includes(id)?saved.filter(x=>x!==id):[...saved,id];write("saved",saved);renderAll();}const t=e.target.closest("[data-toggle]");if(t){const id=t.dataset.toggle;$("pw-"+id).classList.toggle("hidden");$("mask-"+id).classList.toggle("hidden");t.textContent=$("pw-"+id).classList.contains("hidden")?"Show password":"Hide password";}const c=e.target.closest("[data-copy]");if(c){const r=rooms.find(x=>x.id===Number(c.dataset.copy));if(r){if(navigator.clipboard?.writeText)navigator.clipboard.writeText(r.roomId).then(()=>alert("Room ID copied")).catch(()=>alert("Copy not available in this browser"));else alert("Copy is not available in this browser");}}});
+["searchEvents","locationFilter","countyFilter","categoryFilter","freeFilter"].forEach(id=>$(id).addEventListener("input",renderEvents));
+$("eventForm").addEventListener("submit",e=>{e.preventDefault();const ev={id:Date.now(),name:$("eventName").value.trim(),category:$("eventCategory").value,location:$("eventLocation").value,town:$("eventTown").value.trim(),county:$("eventCounty").value,date:$("eventDate").value,price:Number($("eventPrice").value)||0,vipPrice:$("eventVipPrice").value===""?null:Number($("eventVipPrice").value),description:$("eventDescription").value.trim(),pending:true};if(!ev.name)return;events.push(ev);write("events",events);e.target.reset();$("eventPrice").value=0;renderAll();alert("Event saved as a pending local demo submission.");go("explore");});
+$("postForm").addEventListener("submit",e=>{e.preventDefault();const text=$("postText").value.trim();if(!text)return;posts.push({id:Date.now(),text,by:(profile?profile.name:"Guest")});write("posts",posts);$("postText").value="";renderPosts();});
+$("premiumBtn").addEventListener("click",()=>{premium=true;write("premium",true);startApp();});
+$("ticketType").addEventListener("change",updateBookingTotal);$("ticketQuantity").addEventListener("input",updateBookingTotal);$("bookingForm").addEventListener("submit",createBooking);$("closeBooking").addEventListener("click",closeBooking);$("bookingModal").addEventListener("click",e=>{if(e.target===$("bookingModal"))closeBooking();});
+counties.forEach(c=>{$("countyFilter").add(new Option(c,c));$("eventCounty").add(new Option(c,c));});
+startApp();
+})();
+</script>
+</body>
+</html>
