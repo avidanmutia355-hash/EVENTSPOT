@@ -3,164 +3,96 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0b0b0c">
-<meta name="description" content="EVENTSPOT demo event and gaming community platform">
+<meta name="theme-color" content="#090909">
+<meta name="description" content="EVENTSPOT demo events and gaming community platform">
 <title>EVENTSPOT | Discover Experiences</title>
 <style>
-:root{--bg:#090909;--panel:#141414;--panel2:#1c1b18;--line:#302a1d;--gold:#e5bd68;--gold2:#f5d995;--muted:#aaa49a;--white:#f7f4ed;--green:#79c99a;--red:#e88c80;--shadow:0 18px 50px #0008}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#33281755,transparent 40%),var(--bg);color:var(--white);font:15px/1.55 Inter,system-ui,-apple-system,Segoe UI,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}.app{max-width:1240px;margin:auto;padding:0 20px 60px}.topbar{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12;gap:16px}.brand{font-weight:900;letter-spacing:3px;font-size:22px}.brand span{color:var(--gold)}.top-actions{display:flex;align-items:center;gap:10px}.status{font-size:11px;color:var(--green);border:1px solid #79c99a44;border-radius:99px;padding:6px 10px}.btn{border:1px solid var(--line);background:#1a1916;color:var(--white);padding:10px 15px;border-radius:10px;font-weight:700;transition:.18s}.btn:hover{border-color:var(--gold);transform:translateY(-1px)}.btn.gold{background:linear-gradient(135deg,var(--gold2),#bd8c37);border:0;color:#17120a}.btn.ghost{background:transparent}.btn.small{padding:7px 10px;font-size:12px}.btn.danger{color:var(--red)}.layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:25px;padding-top:22px}.sidebar{position:sticky;top:16px;align-self:start;background:#111;border:1px solid #ffffff12;border-radius:16px;padding:12px}.navbtn{display:flex;width:100%;align-items:center;gap:11px;text-align:left;background:transparent;border:0;color:#bcb7ae;padding:12px;border-radius:10px;margin:2px 0;font-weight:650}.navbtn:hover,.navbtn.active{background:#282319;color:var(--gold2)}.navicon{width:22px;text-align:center}.side-note{margin:20px 8px 8px;padding-top:15px;border-top:1px solid #ffffff12;color:#827d74;font-size:11px}.main{min-width:0}.screen{display:none}.screen.active{display:block}.hero{padding:38px 34px;border:1px solid #5a4523;border-radius:20px;background:linear-gradient(110deg,#17140e 0%,#15120d 45%,#282016 100%);position:relative;overflow:hidden;box-shadow:var(--shadow)}.hero:after{content:"";position:absolute;width:300px;height:300px;border:1px solid #d6ad5b33;border-radius:50%;right:-90px;top:-100px;box-shadow:0 0 0 35px #d6ad5b0b,0 0 0 70px #d6ad5b08}.eyebrow{color:var(--gold);font-size:11px;font-weight:850;letter-spacing:2px;text-transform:uppercase}.hero h1{font-size:clamp(32px,5vw,54px);line-height:1.05;max-width:650px;margin:12px 0}.hero p{color:#c5bdae;max-width:560px}.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:30px 0 14px}.section-head h2{margin:0;font-size:22px}.muted{color:var(--muted)}.smallmuted{font-size:12px;color:#948e83}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.card{background:linear-gradient(145deg,#171717,#111);border:1px solid #ffffff14;border-radius:15px;padding:16px;min-width:0}.card:hover{border-color:#8c6c35aa}.event-art{height:110px;border-radius:11px;background:linear-gradient(135deg,#302411,#17130d 55%,#514022);display:flex;align-items:center;justify-content:center;font-size:35px;margin-bottom:13px}.tag{display:inline-flex;font-size:10px;letter-spacing:.7px;text-transform:uppercase;color:var(--gold2);border:1px solid #9d793b66;border-radius:99px;padding:4px 8px}.card h3{margin:9px 0 5px;font-size:17px}.card p{margin:5px 0;color:#aaa49a;font-size:13px}.card-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:14px}.price{font-weight:850;color:var(--gold2)}.filters{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:10px;margin:18px 0}.field{display:flex;flex-direction:column;gap:6px;margin-bottom:13px}.field label{font-size:12px;color:#c6bda9;font-weight:700}.field input,.field select,.field textarea,.filters input,.filters select{width:100%;background:#0e0e0e;color:var(--white);border:1px solid #3a3429;border-radius:9px;padding:11px;outline:none}.field input:focus,.field select:focus,.field textarea:focus,.filters input:focus,.filters select:focus{border-color:var(--gold)}.field textarea{min-height:95px;resize:vertical}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.wide{grid-column:1/-1}.panel{background:#121212;border:1px solid #ffffff16;border-radius:16px;padding:20px}.empty{padding:28px;text-align:center;border:1px dashed #4b412f;border-radius:13px;color:#9e978b}.room-id{font-family:ui-monospace,monospace;color:var(--gold2);background:#090909;border:1px solid #40351f;border-radius:7px;padding:5px 8px}.post{padding:15px 0;border-bottom:1px solid #ffffff12}.post:last-child{border:0}.posthead{display:flex;justify-content:space-between;gap:10px}.post p{margin:8px 0;color:#d0cbc2;white-space:pre-wrap;overflow-wrap:anywhere}.modalback{display:none;position:fixed;inset:0;background:#000b;z-index:10;align-items:center;justify-content:center;padding:18px}.modalback.show{display:flex}.modal{width:min(520px,100%);max-height:90vh;overflow:auto;background:#151410;border:1px solid #6b522b;border-radius:17px;padding:22px;box-shadow:var(--shadow)}.modalhead{display:flex;align-items:center;justify-content:space-between}.modalhead h2{margin:0}.close{background:transparent;border:0;color:#aaa;font-size:25px}.ticket{border:1px dashed var(--gold);border-radius:14px;padding:16px;margin:12px 0;background:#0c0c0b}.ticketcode{font:700 13px ui-monospace,monospace;color:var(--gold2);overflow-wrap:anywhere}.qr{background:white;padding:10px;width:max-content;border-radius:8px;margin:12px auto}.qr canvas,.qr img{display:block}.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#292318;border:1px solid #8a6a35;color:#fff4d8;padding:11px 16px;border-radius:10px;z-index:30;transition:.2s;max-width:90%;text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.stat{padding:15px;border:1px solid #ffffff14;background:#141414;border-radius:12px}.stat strong{display:block;font-size:24px;color:var(--gold2)}.stat span{font-size:12px;color:#aaa}.footer{text-align:center;color:#777168;font-size:11px;margin:35px 0 0}.demo-banner{margin-top:16px;border:1px solid #8b6b34;background:#201a10;color:#d9c49a;border-radius:10px;padding:10px 13px;font-size:12px}.profile-chip{font-size:12px;color:#c6bda9}.hidden{display:none!important}
-@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.layout{grid-template-columns:1fr}.sidebar{position:static;display:flex;overflow:auto;gap:4px;padding:7px}.navbtn{width:auto;white-space:nowrap;padding:9px 11px}.side-note{display:none}.filters{grid-template-columns:1fr 1fr}}
-@media(max-width:560px){.app{padding:0 12px 35px}.topbar{height:65px}.brand{font-size:18px}.status{display:none}.grid{grid-template-columns:1fr}.hero{padding:27px 20px}.filters,.formgrid,.stats{grid-template-columns:1fr}.wide{grid-column:auto}.section-head{align-items:start;flex-direction:column}.top-actions .btn{padding:8px 10px;font-size:12px}}
+:root{--bg:#090909;--panel:#141414;--panel2:#1c1b18;--gold:#e8c477;--gold2:#b78b3e;--muted:#a7a19a;--line:#30291e;--white:#f7f4ed;--green:#78c99a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#332714 0,transparent 34%),var(--bg);color:var(--white);font:15px/1.5 Inter,system-ui,Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.shell{max-width:1180px;margin:auto;padding:0 18px}.top{position:sticky;top:0;z-index:20;background:#0b0b0bea;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}.topin{display:flex;align-items:center;justify-content:space-between;gap:15px;min-height:70px}.brand{font-size:23px;font-weight:900;letter-spacing:2px;color:var(--gold)}.brand span{color:#fff}.status{font-size:11px;color:var(--green);border:1px solid #31513d;padding:5px 9px;border-radius:30px}.nav{display:flex;gap:7px;overflow:auto;padding:12px 0;scrollbar-width:none}.nav button{white-space:nowrap;border:1px solid transparent;background:transparent;color:#bcb6ac;padding:9px 13px;border-radius:10px}.nav button.active,.nav button:hover{background:#292216;color:var(--gold);border-color:#554326}.hero{margin:25px 0 20px;padding:35px;border:1px solid #4b3b21;border-radius:22px;background:linear-gradient(120deg,#211a10,#111 62%,#17130d);position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:260px;height:260px;border:1px solid #6b542c;border-radius:50%;right:-70px;top:-95px;box-shadow:0 0 0 25px #b78b3e0b,0 0 0 55px #b78b3e08}.eyebrow{color:var(--gold);font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase}.hero h1{font-size:clamp(30px,6vw,54px);line-height:1.05;max-width:650px;margin:12px 0}.hero p{color:#c4bdb1;max-width:550px}.btn{border:1px solid var(--gold2);background:linear-gradient(135deg,#f0d28e,#b78b3e);color:#17120a;font-weight:800;padding:10px 16px;border-radius:10px}.btn.secondary{background:#211b11;color:var(--gold);border-color:#554326}.btn.ghost{background:transparent;color:var(--muted);border-color:#39332a}.btn.danger{background:#321a17;color:#ffb4a9;border-color:#69342d}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}.section{margin:26px 0}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:13px}.sectionhead h2{font-size:21px;margin:0}.muted,.hint{color:var(--muted)}.hint{font-size:12px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}.card,.panel{background:linear-gradient(145deg,#191919,#111);border:1px solid var(--line);border-radius:16px;padding:17px;box-shadow:0 12px 35px #0003}.card h3{margin:8px 0;font-size:18px}.tag{display:inline-block;color:var(--gold);background:#302516;border:1px solid #4e3c20;border-radius:30px;padding:4px 9px;font-size:11px}.card p{color:#bdb6ab;font-size:13px}.price{color:var(--gold);font-weight:800}.cardfoot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:14px}.screen{display:none}.screen.active{display:block}.field{display:flex;flex-direction:column;gap:6px;margin:11px 0}.field label{font-size:12px;color:#d7c7a6}.field input,.field select,.field textarea,.toolbar input,.toolbar select{width:100%;background:#0d0d0d;color:#f5f0e6;border:1px solid #403727;border-radius:9px;padding:11px;outline:none}.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--gold)}textarea{min-height:90px;resize:vertical}.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:0 13px}.toolbar{display:grid;grid-template-columns:2fr 1fr 1fr;gap:9px;margin:14px 0}.empty{text-align:center;padding:30px;color:var(--muted);border:1px dashed #554326;border-radius:14px}.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}.stat{padding:16px;border:1px solid var(--line);background:#15130f;border-radius:13px}.stat b{display:block;color:var(--gold);font-size:24px}.post{border-bottom:1px solid var(--line);padding:12px 0}.post:last-child{border:0}.ticketcode{font-family:monospace;color:var(--gold);letter-spacing:2px;background:#0a0a0a;padding:10px;border-radius:8px;display:inline-block}.modal{display:none;position:fixed;inset:0;z-index:40;background:#000c;align-items:center;justify-content:center;padding:15px}.modal.show{display:flex}.modalbox{width:min(480px,100%);background:#15130f;border:1px solid #70572e;border-radius:18px;padding:21px;max-height:90vh;overflow:auto}.close{float:right;background:transparent;border:0;color:#fff;font-size:23px}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#211b11;border:1px solid var(--gold2);color:#f7e4b7;padding:11px 16px;border-radius:10px;z-index:60;display:none;max-width:90%;text-align:center}.toast.show{display:block}.footer{border-top:1px solid var(--line);margin-top:40px;padding:24px 0;color:#81796d;font-size:12px;text-align:center}
+@media(max-width:650px){.topin{min-height:60px}.hero{padding:25px 20px}.toolbar{grid-template-columns:1fr}.sectionhead{align-items:flex-start}.brand{font-size:20px}}
 </style>
 </head>
 <body>
-<div class="app">
-<header class="topbar">
-  <a class="brand" href="#" data-screen="home">EVENT<span>SPOT</span></a>
-  <div class="top-actions"><span class="status">● DEMO SYSTEM ONLINE</span><span class="profile-chip" id="topProfile">Guest</span><button class="btn small" data-screen="account">Account</button></div>
-</header>
-<div class="layout">
-<aside class="sidebar" aria-label="Main navigation">
-  <button class="navbtn active" data-screen="home"><span class="navicon">⌂</span>Home</button>
-  <button class="navbtn" data-screen="explore"><span class="navicon">⌕</span>Explore</button>
-  <button class="navbtn" data-screen="create"><span class="navicon">＋</span>Create event</button>
-  <button class="navbtn" data-screen="gaming"><span class="navicon">▣</span>Gaming rooms</button>
-  <button class="navbtn" data-screen="community"><span class="navicon">◎</span>Community</button>
-  <button class="navbtn" data-screen="saved"><span class="navicon">♡</span>Saved</button>
-  <button class="navbtn" data-screen="tickets"><span class="navicon">▤</span>My tickets</button>
-  <button class="navbtn" data-screen="premium"><span class="navicon">✦</span>Premium</button>
-  <button class="navbtn" data-screen="admin"><span class="navicon">⌘</span>Admin preview</button>
-  <div class="side-note">EVENTSPOT DEMO<br>Local simulated backend</div>
-</aside>
-<main class="main">
+<header class="top"><div class="shell">
+  <div class="topin"><div class="brand">EVENT<span>SPOT</span></div><div class="status">● DEMO MODE ONLINE</div></div>
+  <nav class="nav" id="nav">
+    <button class="active" data-screen="home">Home</button><button data-screen="explore">Explore</button><button data-screen="create">Create event</button><button data-screen="gaming">Gaming rooms</button><button data-screen="community">Community</button><button data-screen="saved">Saved</button><button data-screen="tickets">My tickets</button><button data-screen="premium">Premium</button><button data-screen="admin">Admin preview</button><button data-screen="account">Account</button>
+  </nav>
+</div></header>
+<main class="shell">
 <section class="screen active" id="home">
-  <div class="hero">
-    <div class="eyebrow">Your next experience starts here</div>
-    <h1>Find your people.<br><span style="color:var(--gold2)">Find your event.</span></h1>
-    <p>Discover local experiences, join gaming rooms and connect with communities in one place.</p>
-    <div class="hero-actions"><button class="btn gold" data-screen="explore">Explore events</button><button class="btn ghost" data-screen="gaming">Find gaming rooms</button></div>
-  </div>
-  <div class="demo-banner">Demo mode: this app simulates an online service. Data is saved in this browser only. No real payments, accounts or admissions are processed.</div>
-  <div class="section-head"><h2>Featured events</h2><button class="btn small ghost" data-screen="explore">View all</button></div>
-  <div class="grid" id="featuredEvents"></div>
-  <div class="section-head"><h2>Platform activity</h2></div>
-  <div class="stats"><div class="stat"><strong id="statEvents">0</strong><span>Events listed</span></div><div class="stat"><strong id="statRooms">0</strong><span>Gaming rooms</span></div><div class="stat"><strong id="statBookings">0</strong><span>Demo bookings</span></div></div>
+  <div class="hero"><div class="eyebrow">Your next experience starts here</div><h1>Discover events.<br><span style="color:var(--gold)">Find your people.</span></h1><p>Explore local events, join gaming rooms and connect with communities in one place.</p><div class="actions"><button class="btn" data-screen="explore">Explore events</button><button class="btn secondary" data-screen="create">Host an event</button></div></div>
+  <div class="section"><div class="sectionhead"><h2>Featured events</h2><button class="btn ghost" data-screen="explore">View all</button></div><div class="grid" id="featured"></div></div>
+  <div class="section"><div class="sectionhead"><h2>Gaming communities</h2><span class="hint">CODM • PUBG Mobile • Free Fire</span></div><div class="grid" id="homeRooms"></div></div>
 </section>
-
-<section class="screen" id="explore">
-  <div class="section-head"><div><div class="eyebrow">Discover</div><h2>Explore events</h2><p class="muted">Find something happening around you.</p></div></div>
-  <div class="filters"><input id="searchEvents" placeholder="Search events..."><select id="filterCategory"><option value="">All categories</option><option>Gaming</option><option>Music</option><option>Sports</option><option>Community</option><option>Education</option><option>Other</option></select><select id="filterCounty"><option value="">All counties</option></select><select id="filterPrice"><option value="">Any price</option><option value="free">Free only</option><option value="paid">Paid</option></select></div>
-  <div class="grid" id="allEvents"></div>
-</section>
-
-<section class="screen" id="create">
-  <div class="section-head"><div><div class="eyebrow">Host an experience</div><h2>Create an event</h2><p class="muted">Publish a demo event to the local EVENTSPOT feed.</p></div></div>
-  <form class="panel" id="eventForm">
-    <div class="formgrid">
-      <div class="field wide"><label for="eventName">Event name *</label><input id="eventName" maxlength="70" required placeholder="e.g. Weekend CODM Scrims"></div>
-      <div class="field"><label for="eventCategory">Category</label><select id="eventCategory"><option>Gaming</option><option>Music</option><option>Sports</option><option>Community</option><option>Education</option><option>Other</option></select></div>
-      <div class="field"><label for="eventDate">Date</label><input id="eventDate" type="date" required></div>
-      <div class="field"><label for="eventLocation">Venue / online</label><input id="eventLocation" placeholder="e.g. Online or Nairobi"></div>
-      <div class="field"><label for="eventCounty">County</label><select id="eventCounty"></select></div>
-      <div class="field"><label for="eventPrice">Regular ticket price (KSh)</label><input id="eventPrice" type="number" min="0" max="1000000" value="0"></div>
-      <div class="field"><label for="eventVip">VIP ticket price (KSh)</label><input id="eventVip" type="number" min="0" max="1000000" value="0"></div>
-      <div class="field wide"><label for="eventDescription">Description</label><textarea id="eventDescription" maxlength="500" placeholder="Tell people what the event is about..."></textarea></div>
-    </div>
-    <button class="btn gold" type="submit">Publish demo event</button>
-  </form>
-</section>
-
-<section class="screen" id="gaming">
-  <div class="section-head"><div><div class="eyebrow">Play together</div><h2>Gaming rooms</h2><p class="muted">Join a community room or publish your own room details.</p></div><button class="btn gold" id="openRoomForm">＋ Host a room</button></div>
-  <div class="grid" id="roomsList"></div>
-  <div class="panel hidden" id="roomFormPanel" style="margin-top:18px">
-    <h3>Host a gaming room</h3>
-    <form id="roomForm">
-      <div class="formgrid">
-        <div class="field"><label for="roomGame">Game</label><select id="roomGame"><option>Call of Duty Mobile</option><option>PUBG Mobile</option><option>Free Fire</option><option>Other</option></select></div>
-        <div class="field"><label for="roomTitle">Room title *</label><input id="roomTitle" required maxlength="55" placeholder="Friday night scrims"></div>
-        <div class="field"><label for="roomId">Room ID *</label><input id="roomId" required maxlength="30" placeholder="Enter room ID"></div>
-        <div class="field"><label for="roomPass">Room password</label><input id="roomPass" maxlength="30" placeholder="Optional"></div>
-        <div class="field"><label for="roomFee">Entry price (KSh)</label><input id="roomFee" type="number" min="0" max="100000" value="0"></div>
-        <div class="field"><label for="roomReward">Reward description</label><input id="roomReward" maxlength="100" placeholder="e.g. Winner gets KSh 500"></div>
-      </div>
-      <p class="smallmuted">Demo room details are visible to visitors. Do not use personal account passwords.</p>
-      <button class="btn gold">Publish room</button><button class="btn ghost" type="button" id="cancelRoom">Cancel</button>
-    </form>
-  </div>
-</section>
-
-<section class="screen" id="community">
-  <div class="section-head"><div><div class="eyebrow">The community</div><h2>Community feed</h2><p class="muted">Share updates with other EVENTSPOT visitors.</p></div></div>
-  <form class="panel" id="postForm"><div class="field"><label for="postText">Write a post</label><textarea id="postText" maxlength="500" placeholder="What's happening?"></textarea></div><button class="btn gold">Publish post</button></form>
-  <div class="panel" id="postsList" style="margin-top:16px"></div>
-</section>
-
-<section class="screen" id="saved">
-  <div class="section-head"><div><div class="eyebrow">Your collection</div><h2>Saved events</h2></div></div>
-  <div class="grid" id="savedEvents"></div>
-</section>
-
-<section class="screen" id="tickets">
-  <div class="section-head"><div><div class="eyebrow">Your bookings</div><h2>My tickets</h2><p class="muted">QR codes below are demo references, not valid admission passes.</p></div></div>
-  <div id="ticketList"></div>
-</section>
-
-<section class="screen" id="premium">
-  <div class="section-head"><div><div class="eyebrow">Upgrade your experience</div><h2>EVENTSPOT Premium</h2></div></div>
-  <div class="panel">
-    <div class="eyebrow">Premium preview</div><h1 style="font-size:38px;color:var(--gold2)">More ways to stand out.</h1>
-    <p class="muted">A preview of possible future benefits. This demo does not charge money or activate a real subscription.</p>
-    <ul><li>Featured event placement</li><li>Premium profile badge</li><li>Extra event insights</li><li>Priority community visibility</li></ul>
-    <button class="btn gold" id="premiumBtn">Preview Premium activation</button><p class="smallmuted" id="premiumStatus"></p>
-  </div>
-</section>
-
-<section class="screen" id="account">
-  <div class="section-head"><div><div class="eyebrow">Your profile</div><h2>Account</h2><p class="muted">Create a local demo profile. No password or real authentication is used.</p></div></div>
-  <div class="panel" id="accountPanel">
-    <form id="profileForm">
-      <div class="field"><label for="profileName">Display name</label><input id="profileName" maxlength="24" placeholder="Your display name" required></div>
-      <div class="field"><label for="profileEmail">Email address</label><input id="profileEmail" type="email" placeholder="name@example.com" required></div>
-      <button class="btn gold">Save demo profile</button>
-    </form>
-    <div id="profileDetails" class="hidden"></div>
-  </div>
-</section>
-
-<section class="screen" id="admin">
-  <div class="section-head"><div><div class="eyebrow">Management preview</div><h2>Admin dashboard</h2><p class="muted">This is a local preview, not a secure admin system.</p></div></div>
-  <div class="demo-banner">Admin controls are simulated in this prototype. A real admin dashboard must use server-side permissions before launch.</div>
-  <div class="stats" style="margin-top:16px"><div class="stat"><strong id="adminEvents">0</strong><span>Total events</span></div><div class="stat"><strong id="adminRooms">0</strong><span>Total rooms</span></div><div class="stat"><strong id="adminPosts">0</strong><span>Community posts</span></div></div>
-  <div class="panel" style="margin-top:16px"><h3>Recent demo activity</h3><div id="adminActivity" class="muted">No activity yet.</div><button class="btn danger small" id="resetDemo" style="margin-top:15px">Reset demo data</button></div>
-</section>
+<section class="screen" id="explore"><div class="sectionhead"><h2>Explore events</h2><span class="hint">Find something happening</span></div><div class="toolbar"><input id="search" placeholder="Search events or locations"><select id="categoryFilter"><option value="">All categories</option><option>Gaming</option><option>Music</option><option>Sports</option><option>Community</option><option>Education</option><option>Other</option></select><select id="countyFilter"><option value="">All counties</option></select></div><div class="grid" id="eventList"></div></section>
+<section class="screen" id="create"><div class="sectionhead"><h2>Create an event</h2><span class="hint">Demo event hosting</span></div><div class="panel"><form id="eventForm"><div class="formgrid">
+<div class="field"><label>Event name</label><input id="eventName" maxlength="65" required placeholder="e.g. Weekend CODM tournament"></div>
+<div class="field"><label>Category</label><select id="eventCategory"><option>Gaming</option><option>Music</option><option>Sports</option><option>Community</option><option>Education</option><option>Other</option></select></div>
+<div class="field"><label>Location</label><input id="eventLocation" required placeholder="Venue or Online"></div>
+<div class="field"><label>County</label><select id="eventCounty"></select></div>
+<div class="field"><label>Date</label><input id="eventDate" type="date" required></div>
+<div class="field"><label>Regular ticket price (KSh)</label><input id="eventPrice" type="number" min="0" value="0"></div>
+<div class="field"><label>VIP ticket price (KSh)</label><input id="eventVip" type="number" min="0" value="0"></div>
+</div><div class="field"><label>Description</label><textarea id="eventDescription" placeholder="Tell people what the event is about"></textarea></div><button class="btn">Publish demo event</button></form></div></section>
+<section class="screen" id="gaming"><div class="sectionhead"><h2>Gaming rooms</h2><span class="hint">Community rooms and custom entry fees</span></div><div class="grid" id="roomList"></div><div class="section"><h3>Host a gaming room</h3><div class="panel"><form id="roomForm"><div class="formgrid"><div class="field"><label>Game</label><select id="roomGame"><option>Call of Duty Mobile</option><option>PUBG Mobile</option><option>Free Fire</option><option>Other</option></select></div><div class="field"><label>Room title</label><input id="roomTitle" required placeholder="e.g. Friday ranked customs"></div><div class="field"><label>Room ID</label><input id="roomId" required placeholder="Room ID"></div><div class="field"><label>Room password (demo only)</label><input id="roomPassword" placeholder="Optional"></div><div class="field"><label>Entry fee (KSh)</label><input id="roomFee" type="number" min="0" value="0"></div><div class="field"><label>Reward</label><input id="roomReward" placeholder="e.g. KSh 500 prize pool"></div></div><button class="btn">Create demo room</button></form></div></div></section>
+<section class="screen" id="community"><div class="sectionhead"><h2>Community</h2><span class="hint">Share updates with the demo community</span></div><div class="panel"><form id="postForm"><div class="field"><label>Your post</label><textarea id="postText" maxlength="500" required placeholder="What's happening?"></textarea></div><button class="btn">Publish post</button></form></div><div class="panel section" id="postList"></div></section>
+<section class="screen" id="saved"><div class="sectionhead"><h2>Saved events</h2></div><div class="grid" id="savedList"></div></section>
+<section class="screen" id="tickets"><div class="sectionhead"><h2>My tickets</h2><span class="hint">Demo booking confirmations</span></div><div class="grid" id="ticketList"></div></section>
+<section class="screen" id="premium"><div class="hero"><div class="eyebrow">EVENTSPOT premium</div><h1>More tools for <span style="color:var(--gold)">event hosts.</span></h1><p>Premium is a visual demo. No real subscription or payment is processed.</p><button class="btn" id="premiumBtn">Activate demo premium</button></div><div class="grid"><div class="card"><span class="tag">HOST TOOLS</span><h3>Event insights</h3><p>Preview event activity and booking totals.</p></div><div class="card"><span class="tag">COMMUNITY</span><h3>Featured placement</h3><p>Showcase a demo event in the featured section.</p></div><div class="card"><span class="tag">PROFILE</span><h3>Host identity</h3><p>Display your name on events and posts.</p></div></div></section>
+<section class="screen" id="admin"><div class="sectionhead"><h2>Admin preview</h2><span class="tag">DEMO ONLY</span></div><p class="muted">This is not a secure admin panel. It is visible in this front-end demo.</p><div class="statgrid" id="stats"></div><div class="panel section"><h3>Recent activity</h3><div id="activity"></div><div class="actions"><button class="btn danger" id="resetBtn">Reset demo data</button></div></div></section>
+<section class="screen" id="account"><div class="sectionhead"><h2>Your account</h2><span class="hint">Local demo profile</span></div><div class="panel"><form id="profileForm"><div class="field"><label>Display name</label><input id="profileName" maxlength="30" placeholder="Your display name"></div><div class="field"><label>Email (optional demo field)</label><input id="profileEmail" type="email" placeholder="name@example.com"></div><button class="btn">Save profile</button></form><p class="hint">No password or real sign-in is used in this demo.</p></div></section>
 </main>
-</div>
-<div class="footer">EVENTSPOT © 2026 · Demo environment · Not a real ticketing or payment service</div>
-</div>
-
-<div class="modalback" id="bookingModal" role="dialog" aria-modal="true" aria-labelledby="bookingTitle">
-  <div class="modal">
-    <div class="modalhead"><h2 id="bookingTitle">Book an event</h2><button class="close" id="closeBooking" aria-label="Close">×</button></div>
-    <p id="bookingEvent" class="muted"></p>
-    <form id="bookingForm">
-      <div class="field"><label for="bookingType">Ticket type</label><select id="bookingType"><option value="regular">Regular</option><option value="vip">VIP</option></select></div>
-      <div class="field"><label for="bookingQty">Quantity</label><input id="bookingQty" type="number" min="1" max="10" value="1"></div>
-      <div class="ticket"><div class="smallmuted">DEMO TOTAL</div><div class="price" style="font-size:24px" id="bookingTotal">KSh 0</div></div>
-      <p class="smallmuted">No payment will be taken. This creates a local demo booking only.</p>
-      <button class="btn gold" type="submit">Create demo ticket</button>
-    </form>
-  </div>
-</div>
-<div class="toast" id="toast" role="status"></div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<footer class="footer"><div class="shell">EVENTSPOT • Demo experience • Built for discovery and community</div></footer>
+<div class="modal" id="bookingModal"><div class="modalbox"><button class="close" id="closeModal">×</button><h2 id="bookingTitle">Book event</h2><p class="muted" id="bookingInfo"></p><form id="bookingForm"><input type="hidden" id="bookingEventId"><div class="field"><label>Ticket type</label><select id="ticketType"><option value="regular">Regular</option><option value="vip">VIP</option></select></div><div class="field"><label>Quantity</label><input id="ticketQty" type="number" min="1" max="10" value="1"></div><p class="price" id="bookingTotal">Total: KSh 0</p><button class="btn">Confirm demo booking</button></form><p class="hint">This does not take payment or create a verified admission ticket.</p></div></div>
+<div class="toast" id="toast"></div>
 <script>
-"use strict";
 (()=>{
-const $=id=>document.getElementById(id);
-const KEY="eventspot_demo_v1_";
-const counties=["Baringo","Bomet","Bungoma","Busia","Elgeyo-Marakwet","Embu","Garissa","Homa Bay","Isiolo","Kajiado","Kakamega","Kericho","Kiambu","Kilifi","Kirinyaga","Kisii","Kisumu","Kitui","Kwale","Laikipia","Lamu","Machakos","Makueni","Mandera","Marsabit","Meru","Migori","Mombasa","Murang'a","Nairobi","Nakuru","Nandi","Narok","Nyamira","Nyandarua","Nyeri","Samburu","Siaya","Taita-Taveta","Tana River","Tharaka-Nithi","Trans Nzoia","Turkana","Uasin Gishu","Vihiga","Wajir","West Pokot"];
-const seedEvents=[
-{id:101,name:"Community CODM Scrims",category:"Gaming",location:"Online",county:"Nairobi",date:"2027-01-10",price:0,vip:0,description:"Friendly community Call of Duty Mobile scrims. Join the lobby and meet other players.",host:"EVENTSPOT"},
-{id:102,name:"Nairobi Community Festival",category:"Community",location:"Nairobi",county:"Nairobi",date:"2027-01-17",price:300,vip:700,d
-{id:102,name:"Nairobi Community Festival",category:"Community",location:"Nairobi",county:"Nairobi",date:"2027-01-17",price:300,vip:700,d
+"use strict";
+const KEY="eventspot_demo_v1";
+const counties=["Nairobi","Kajiado","Kiambu","Machakos","Mombasa","Nakuru","Kisumu","Uasin Gishu","Nyeri","Meru","Other"];
+const seed={
+events:[
+{id:101,name:"Community CODM Scrims",category:"Gaming",location:"Online",county:"Nairobi",date:"2027-01-10",price:0,vip:0,description:"Friendly Call of Duty Mobile scrims. Join the lobby and meet other players.",host:"EVENTSPOT"},
+{id:102,name:"Nairobi Community Festival",category:"Community",location:"Nairobi",county:"Nairobi",date:"2027-01-17",price:300,vip:700,description:"A community day with music, activities and local creators.",host:"EVENTSPOT"},
+{id:103,name:"Weekend Football Meetup",category:"Sports",location:"Kajiado",county:"Kajiado",date:"2027-01-24",price:100,vip:0,description:"A friendly weekend football meetup for local players.",host:"EVENTSPOT"}
+],
+rooms:[{id:201,game:"Call of Duty Mobile",title:"AVIXCODM Community Room",roomId:"DEMO-ROOM-01",password:"DEMO-PASS",fee:0,reward:"Community bragging rights",host:"AVIXCODM"}],
+posts:[{id:301,name:"EVENTSPOT",text:"Welcome to the EVENTSPOT community. Share your events and gaming rooms here.",date:new Date().toLocaleDateString()}],
+saved:[],tickets:[],profile:{name:"Guest",email:"",premium:false},activity:["Demo platform started"]
+};
+function load(){try{const v=JSON.parse(localStorage.getItem(KEY));return v&&v.events?v:structuredClone(seed)}catch(e){return JSON.parse(JSON.stringify(seed))}}
+let db=load();
+function save(){localStorage.setItem(KEY,JSON.stringify(db))}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function toast(msg){const el=document.getElementById("toast");el.textContent=msg;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),2400)}
+function log(msg){db.activity.unshift(new Date().toLocaleString()+" • "+msg);db.activity=db.activity.slice(0,12);save()}
+function money(n){return "KSh "+Number(n||0).toLocaleString("en-KE")}
+function go(id){document.querySelectorAll(".screen").forEach(x=>x.classList.toggle("active",x.id===id));document.querySelectorAll("[data-screen]").forEach(x=>x.classList.toggle("active",x.dataset.screen===id));window.scrollTo({top:0,behavior:"smooth"});renderAll()}
+function eventCard(e){const isSaved=db.saved.includes(e.id);return `<article class="card"><span class="tag">${esc(e.category)}</span><h3>${esc(e.name)}</h3><p>${esc(e.description||"No description added.")}</p><p>📍 ${esc(e.location)} • ${esc(e.county)}<br>📅 ${esc(e.date)}</p><div class="cardfoot"><span class="price">${Number(e.price)===0?"Free":money(e.price)}</span><div class="actions" style="margin:0"><button class="btn secondary" data-save="${e.id}">${isSaved?"Saved":"Save"}</button><button class="btn" data-book="${e.id}">Book</button></div></div><p class="hint">Hosted by ${esc(e.host||"Community")}</p></article>`}
+function renderEvents(){const all=db.events.slice().sort((a,b)=>a.date.localeCompare(b.date));document.getElementById("featured").innerHTML=all.slice(0,3).map(eventCard).join("")||'<div class="empty">No events yet.</div>';const q=(document.getElementById("search")?.value||"").toLowerCase(),cat=document.getElementById("categoryFilter")?.value||"",county=document.getElementById("countyFilter")?.value||"";const filtered=all.filter(e=>(!q||(e.name+" "+e.location+" "+e.description).toLowerCase().includes(q))&&(!cat||e.category===cat)&&(!county||e.county===county));document.getElementById("eventList").innerHTML=filtered.map(eventCard).join("")||'<div class="empty">No matching events found.</div>';document.getElementById("savedList").innerHTML=db.events.filter(e=>db.saved.includes(e.id)).map(eventCard).join("")||'<div class="empty">You have not saved any events yet.</div>'}
+function renderRooms(){const markup=db.rooms.map(r=>`<article class="card"><span class="tag">${esc(r.game)}</span><h3>${esc(r.title)}</h3><p>Host: ${esc(r.host)}<br>Room ID: <b>${esc(r.roomId)}</b><br>Reward: ${esc(r.reward||"Not listed")}</p><p class="price">Entry: ${Number(r.fee)===0?"Free":money(r.fee)}</p><div class="actions"><button class="btn secondary" data-copy="${esc(r.roomId)}">Copy room ID</button><button class="btn" data-join="${r.id}">View room</button></div></article>`).join("")||'<div class="empty">No rooms yet. Create one above.</div>';document.getElementById("roomList").innerHTML=markup;document.getElementById("homeRooms").innerHTML=db.rooms.slice(0,3).map(r=>`<article class="card"><span class="tag">${esc(r.game)}</span><h3>${esc(r.title)}</h3><p>${esc(r.reward||"Community room")}</p><button class="btn secondary" data-screen="gaming">View rooms</button></article>`).join("")}
+function renderPosts(){document.getElementById("postList").innerHTML=db.posts.slice().reverse().map(p=>`<div class="post"><b>${esc(p.name)}</b><span class="hint"> • ${esc(p.date)}</span><p>${esc(p.text)}</p></div>`).join("")||'<div class="empty">No community posts yet.</div>'}
+function renderTickets(){document.getElementById("ticketList").innerHTML=db.tickets.map(t=>`<article class="card"><span class="tag">DEMO TICKET</span><h3>${esc(t.eventName)}</h3><p>${esc(t.type)} ticket × ${t.qty}<br>${esc(t.date)}</p><p class="price">${money(t.total)}</p><div class="ticketcode">${esc(t.code)}</div><p class="hint">Demo confirmation only. Not valid for real admission.</p></article>`).join("")||'<div class="empty">Your bookings will appear here.</div>'}
+  function renderAdmin(){document.getElementById("stats").innerHTML=`<div class="stat"><b>${db.events.length}</b><span class="hint">Events</span></div><div class="stat"><b>${db.rooms.length}</b><span class="hint">Gaming rooms</span></div><div class="stat"><b>${db.posts.length}</b><span class="hint">Community posts</span></div><div class="stat"><b>${db.tickets.length}</b><span class="hint">Demo bookings</span></div>`;document.getElementById("activity").innerHTML=db.activity.map(a=>`<div class="post">${esc(a)}</div>`).join("")}
+function renderAccount(){document.getElementById("profileName").value=db.profile.name||"";document.getElementById("profileEmail").value=db.profile.email||"";document.getElementById("premiumBtn").textContent=db.profile.premium?"Demo premium active":"Activate demo premium"}
+function fillCounties(){for(const id of ["countyFilter","eventCounty"]){const el=document.getElementById(id);if(!el)return;const first=id==="countyFilter"?'<option value="">All counties</option>':"";el.innerHTML=first+counties.map(c=>`<option>${c}</option>`).join("")}}
+function renderAll(){renderEvents();renderRooms();renderPosts();renderTickets();renderAdmin();renderAccount()}
+function openBooking(id){const e=db.events.find(x=>x.id===Number(id));if(!e)return;document.getElementById("bookingEventId").value=e.id;document.getElementById("bookingTitle").textContent=e.name;document.getElementById("bookingInfo").textContent=e.date+" • "+e.location;document.getElementById("ticketType").value="regular";document.getElementById("ticketQty").value=1;updateTotal();document.getElementById("bookingModal").classList.add("show")}
+function updateTotal(){const e=db.events.find(x=>x.id===Number(document.getElementById("bookingEventId").value));if(!e)return;const type=document.getElementById("ticketType").value,qty=Math.max(1,Math.min(10,Number(document.getElementById("ticketQty").value)||1)),price=type==="vip"?Number(e.vip||0):Number(e.price||0);document.getElementById("bookingTotal").textContent="Total: "+money(price*qty)}
+function closeBooking(){document.getElementById("bookingModal").classList.remove("show")}
+document.addEventListener("click",e=>{const s=e.target.closest("[data-screen]");if(s){go(s.dataset.screen);return}const saveBtn=e.target.closest("[data-save]");if(saveBtn){const id=Number(saveBtn.dataset.save);db.saved=db.saved.includes(id)?db.saved.filter(x=>x!==id):[...db.saved,id];save();renderAll();toast("Saved events updated");return}const book=e.target.closest("[data-book]");if(book){openBooking(book.dataset.book);return}const cp=e.target.closest("[data-copy]");if(cp){if(navigator.clipboard?.writeText)navigator.clipboard.writeText(cp.dataset.copy).then(()=>toast("Room ID copied")).catch(()=>toast("Room ID: "+cp.dataset.copy));else toast("Room ID: "+cp.dataset.copy);return}const join=e.target.closest("[data-join]");if(join){const r=db.rooms.find(x=>x.id===Number(join.dataset.join));if(r)toast("Demo room "+r.roomId+" • Password: "+(r.password||"Not set"));}});
+document.getElementById("search").addEventListener("input",renderEvents);document.getElementById("categoryFilter").addEventListener("change",renderEvents);document.getElementById("countyFilter").addEventListener("change",renderEvents);
+document.getElementById("eventForm").addEventListener("submit",e=>{e.preventDefault();const name=document.getElementById("eventName").value.trim();if(!name)return;const item={id:Date.now(),name,category:document.getElementById("eventCategory").value,location:document.getElementById("eventLocation").value.trim(),county:document.getElementById("eventCounty").value,date:document.getElementById("eventDate").value,price:Math.max(0,Number(document.getElementById("eventPrice").value)||0),vip:Math.max(0,Number(document.getElementById("eventVip").value)||0),description:document.getElementById("eventDescription").value.trim(),host:db.profile.name||"Guest"};db.events.push(item);log("Created event: "+name);save();e.target.reset();document.getElementById("eventPrice").value=0;document.getElementById("eventVip").value=0;renderAll();toast("Demo event published");go("explore")});
+document.getElementById("roomForm").addEventListener("submit",e=>{e.preventDefault();const title=document.getElementById("roomTitle").value.trim();if(!title)return;db.rooms.push({id:Date.now(),game:document.getElementById("roomGame").value,title,roomId:document.getElementById("roomId").value.trim(),password:document.getElementById("roomPassword").value,fee:Math.max(0,Number(document.getElementById("roomFee").value)||0),reward:document.getElementById("roomReward").value.trim(),host:db.profile.name||"Guest"});log("Created gaming room: "+title);save();e.target.reset();document.getElementById("roomFee").value=0;renderAll();toast("Demo room created")});
+document.getElementById("postForm").addEventListener("submit",e=>{e.preventDefault();const text=document.getElementById("postText").value.trim();if(!text)return;db.posts.push({id:Date.now(),name:db.profile.name||"Guest",text,date:new Date().toLocaleString()});log("Published a community post");save();e.target.reset();renderAll();toast("Post published")});
+document.getElementById("profileForm").addEventListener("submit",e=>{e.preventDefault();db.profile.name=document.getElementById("profileName").value.trim()||"Guest";db.profile.email=document.getElementById("profileEmail").value.trim();log("Updated demo profile");save();renderAll();toast("Profile saved")});
+document.getElementById("ticketType").addEventListener("change",updateTotal);document.getElementById("ticketQty").addEventListener("input",updateTotal);document.getElementById("closeModal").addEventListener("click",closeBooking);document.getElementById("bookingModal").addEventListener("click",e=>{if(e.target.id==="bookingModal")closeBooking()});
+document.getElementById("bookingForm").addEventListener("submit",e=>{e.preventDefault();const ev=db.events.find(x=>x.id===Number(document.getElementById("bookingEventId").value));if(!ev)return;const type=document.getElementById("ticketType").value,qty=Math.max(1,Math.min(10,Number(document.getElementById("ticketQty").value)||1)),price=type==="vip"?Number(ev.vip||0):Number(ev.price||0);const ticket={id:Date.now(),eventName:ev.name,type,qty,total:price*qty,date:ev.date,code:"ESP-"+Math.random().toString(36).slice(2,9).toUpperCase()};db.tickets.push(ticket);log("Created demo booking for "+ev.name);save();closeBooking();renderAll();go("tickets");toast("Demo booking created")});
+  document.getElementById("premiumBtn").addEventListener("click",()=>{db.profile.premium=true;log("Activated demo premium");save();renderAll();toast("Demo premium activated")});
+document.getElementById("resetBtn").addEventListener("click",()=>{if(confirm("Reset all EVENTSPOT demo data on this browser?")){db=JSON.parse(JSON.stringify(seed));save();renderAll();toast("Demo data reset")}});
+fillCounties();renderAll();
+})();
+</script>
+</body>
+</html>
