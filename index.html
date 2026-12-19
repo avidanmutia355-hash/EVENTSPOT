@@ -183,5 +183,5 @@ function renderRooms(){
  $("roomList").innerHTML=rooms.map(r=>`<article class="card"><span class="tag">Hosted by ${escapeHTML(r.host)}</span><h3>${escapeHTML(r.name)}</h3><p class="muted">${escapeHTML(r.game)}</p><p>Room ID: <strong>${escapeHTML(r.roomId)}</strong></p><p>Password: <strong id="pw-${Number(r.id)}" class="hidden">${escapeHTML(r.password)}</strong><span id="mask-${Number(r.id)}">••••••••</span></p><div class="ticket-actions"><button class="secondary" data-toggle="${Number(r.id)}">Show password</button><button data-copy="${Number(r.id)}">Copy ID</button></div></article>`).join("")||'<div class="empty">No gaming rooms yet.</div>';
 }
 function renderPosts(){
- $("posts").innerHTML=posts.slice().reverse().map(p=>`<article class="card"><p>${escapeHTML(p.text)}</p><p class="muted small">Posted by ${escapeHTML(p.by)}</p></article>`).join("")
-  $("posts").innerHTML=posts.slice().reverse().map(p=>`<article class="card"><p>${escapeHTML(p.text)}</p><p class="muted small">Posted by ${escapeHTML(p.by)}</p></article>`).join("")
+ $("posts").innerHTML=posts.slice().reverse().map(p=>`<article class="card"><p>${escapeHTML(p.text)}</p><p class="muted small">Posted by ${escapeHTML(p.by)}</p></article>`).join("") || '<div class="empty">No community posts yet.</div>';
+}
