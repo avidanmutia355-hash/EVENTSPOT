@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0b0c">
+<meta name="description" content="EVENTSPOT demo event and gaming community platform">
+<title>EVENTSPOT | Discover Experiences</title>
+<style>
+:root{--bg:#090909;--panel:#141414;--panel2:#1c1b18;--line:#302a1d;--gold:#e5bd68;--gold2:#f5d995;--muted:#aaa49a;--white:#f7f4ed;--green:#79c99a;--red:#e88c80;--shadow:0 18px 50px #0008}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#33281755,transparent 40%),var(--bg);color:var(--white);font:15px/1.55 Inter,system-ui,-apple-system,Segoe UI,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}.app{max-width:1240px;margin:auto;padding:0 20px 60px}.topbar{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12;gap:16px}.brand{font-weight:900;letter-spacing:3px;font-size:22px}.brand span{color:var(--gold)}.top-actions{display:flex;align-items:center;gap:10px}.status{font-size:11px;color:var(--green);border:1px solid #79c99a44;border-radius:99px;padding:6px 10px}.btn{border:1px solid var(--line);background:#1a1916;color:var(--white);padding:10px 15px;border-radius:10px;font-weight:700;transition:.18s}.btn:hover{border-color:var(--gold);transform:translateY(-1px)}.btn.gold{background:linear-gradient(135deg,var(--gold2),#bd8c37);border:0;color:#17120a}.btn.ghost{background:transparent}.btn.small{padding:7px 10px;font-size:12px}.btn.danger{color:var(--red)}.layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:25px;padding-top:22px}.sidebar{position:sticky;top:16px;align-self:start;background:#111;border:1px solid #ffffff12;border-radius:16px;padding:12px}.navbtn{display:flex;width:100%;align-items:center;gap:11px;text-align:left;background:transparent;border:0;color:#bcb7ae;padding:12px;border-radius:10px;margin:2px 0;font-weight:650}.navbtn:hover,.navbtn.active{background:#282319;color:var(--gold2)}.navicon{width:22px;text-align:center}.side-note{margin:20px 8px 8px;padding-top:15px;border-top:1px solid #ffffff12;color:#827d74;font-size:11px}.main{min-width:0}.screen{display:none}.screen.active{display:block}.hero{padding:38px 34px;border:1px solid #5a4523;border-radius:20px;background:linear-gradient(110deg,#17140e 0%,#15120d 45%,#282016 100%);position:relative;overflow:hidden;box-shadow:var(--shadow)}.hero:after{content:"";position:absolute;width:300px;height:300px;border:1px solid #d6ad5b33;border-radius:50%;right:-90px;top:-100px;box-shadow:0 0 0 35px #d6ad5b0b,0 0 0 70px #d6ad5b08}.eyebrow{color:var(--gold);font-size:11px;font-weight:850;letter-spacing:2px;text-transform:uppercase}.hero h1{font-size:clamp(32px,5vw,54px);line-height:1.05;max-width:650px;margin:12px 0}.hero p{color:#c5bdae;max-width:560px}.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:30px 0 14px}.section-head h2{margin:0;font-size:22px}.muted{color:var(--muted)}.smallmuted{font-size:12px;color:#948e83}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.card{background:linear-gradient(145deg,#171717,#111);border:1px solid #ffffff14;border-radius:15px;padding:16px;min-width:0}.card:hover{border-color:#8c6c35aa}.event-art{height:110px;border-radius:11px;background:linear-gradient(135deg,#302411,#17130d 55%,#514022);display:flex;align-items:center;justify-content:center;font-size:35px;margin-bottom:13px}.tag{display:inline-flex;font-size:10px;letter-spacing:.7px;text-transform:uppercase;color:var(--gold2);border:1px solid #9d793b66;border-radius:99px;padding:4px 8px}.card h3{margin:9px 0 5px;font-size:17px}.card p{margin:5px 0;color:#aaa49a;font-size:13px}.card-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:14px}.price{font-weight:850;color:var(--gold2)}.filters{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:10px;margin:18px 0}.field{display:flex;flex-direction:column;gap:6px;margin-bottom:13px}.field label{font-size:12px;color:#c6bda9;font-weight:700}.field input,.field select,.field textarea,.filters input,.filters select{width:100%;background:#0e0e0e;color:var(--white);border:1px solid #3a3429;border-radius:9px;padding:11px;outline:none}.field input:focus,.field select:focus,.field textarea:focus,.filters input:focus,.filters select:focus{border-color:var(--gold)}.field textarea{min-height:95px;resize:vertical}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.wide{grid-column:1/-1}.panel{background:#121212;border:1px solid #ffffff16;border-radius:16px;padding:20px}.empty{padding:28px;text-align:center;border:1px dashed #4b412f;border-radius:13px;color:#9e978b}.room-id{font-family:ui-monospace,monospace;color:var(--gold2);background:#090909;border:1px solid #40351f;border-radius:7px;padding:5px 8px}.post{padding:15px 0;border-bottom:1px solid #ffffff12}.post:last-child{border:0}.posthead{display:flex;justify-content:space-between;gap:10px}.post p{margin:8px 0;color:#d0cbc2;white-space:pre-wrap;overflow-wrap:anywhere}.modalback{display:none;position:fixed;inset:0;background:#000b;z-index:10;align-items:center;justify-content:center;padding:18px}.modalback.show{display:flex}.modal{width:min(520px,100%);max-height:90vh;overflow:auto;background:#151410;border:1px solid #6b522b;border-radius:17px;padding:22px;box-shadow:var(--shadow)}.modalhead{display:flex;align-items:center;justify-content:space-between}.modalhead h2{margin:0}.close{background:transparent;border:0;color:#aaa;font-size:25px}.ticket{border:1px dashed var(--gold);border-radius:14px;padding:16px;margin:12px 0;background:#0c0c0b}.ticketcode{font:700 13px ui-monospace,monospace;color:var(--gold2);overflow-wrap:anywhere}.qr{background:white;padding:10px;width:max-content;border-radius:8px;margin:12px auto}.qr canvas,.qr img{display:block}.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#292318;border:1px solid #8a6a35;color:#fff4d8;padding:11px 16px;border-radius:10px;z-index:30;transition:.2s;max-width:90%;text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.stat{padding:15px;border:1px solid #ffffff14;background:#141414;border-radius:12px}.stat strong{display:block;font-size:24px;color:var(--gold2)}.stat span{font-size:12px;color:#aaa}.footer{text-align:center;color:#777168;font-size:11px;margin:35px 0 0}.demo-banner{margin-top:16px;border:1px solid #8b6b34;background:#201a10;color:#d9c49a;border-radius:10px;padding:10px 13px;font-size:12px}.profile-chip{font-size:12px;color:#c6bda9}.hidden{display:none!important}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.layout{grid-template-columns:1fr}.sidebar{position:static;display:flex;overflow:auto;gap:4px;padding:7px}.navbtn{width:auto;white-space:nowrap;padding:9px 11px}.side-note{display:none}.filters{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.app{padding:0 12px 35px}.topbar{height:65px}.brand{font-size:18px}.status{display:none}.grid{grid-template-columns:1fr}.hero{padding:27px 20px}.filters,.formgrid,.stats{grid-template-columns:1fr}.wide{grid-column:auto}.section-head{align-items:start;flex-direction:column}.top-actions .btn{padding:8px 10px;font-size:12px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="topbar">
+  <a class="brand" href="#" data-screen="home">EVENT<span>SPOT</span></a>
+  <div class="top-actions"><span class="status">● DEMO SYSTEM ONLINE</span><span class="profile-chip" id="topProfile">Guest</span><button class="btn small" data-screen="account">Account</button></div>
+</header>
+<div class="layout">
+<aside class="sidebar" aria-label="Main navigation">
+  <button class="navbtn active" data-screen="home"><span class="navicon">⌂</span>Home</button>
+  <button class="navbtn" data-screen="explore"><span class="navicon">⌕</span>Explore</button>
+  <button class="navbtn" data-screen="create"><span class="navicon">＋</span>Create event</button>
+  <button class="navbtn" data-screen="gaming"><span class="navicon">▣</span>Gaming rooms</button>
+  <button class="navbtn" data-screen="community"><span class="navicon">◎</span>Community</button>
+  <button class="navbtn" data-screen="saved"><span class="navicon">♡</span>Saved</button>
+  <button class="navbtn" data-screen="tickets"><span class="navicon">▤</span>My tickets</button>
+  <button class="navbtn" data-screen="premium"><span class="navicon">✦</span>Premium</button>
+  <button class="navbtn" data-screen="admin"><span class="navicon">⌘</span>Admin preview</button>
+  <div class="side-note">EVENTSPOT DEMO<br>Local simulated backend</div>
+</aside>
+<main class="main">
+<section class="screen active" id="home">
+  <div class="hero">
+    <div class="eyebrow">Your next experience starts here</div>
+    <h1>Find your people.<br><span style="color:var(--gold2)">Find your event.</span></h1>
+    <p>Discover local experiences, join gaming rooms and connect with communities in one place.</p>
+    <div class="hero-actions"><button class="btn gold" data-screen="explore">Explore events</button><button class="btn ghost" data-screen="gaming">Find gaming rooms</button></div>
+  </div>
+  <div class="demo-banner">Demo mode: this app simulates an online service. Data is saved in this browser only. No real payments, accounts or admissions are processed.</div>
+  <div class="section-head"><h2>Featured events</h2><button class="btn small ghost" data-screen="explore">View all</button></div>
+  <div class="grid" id="featuredEvents"></div>
+  <div class="section-head"><h2>Platform activity</h2></div>
+  <div class="stats"><div class="stat"><strong id="statEvents">0</strong><span>Events listed</span></div><div class="stat"><strong id="statRooms">0</strong><span>Gaming rooms</span></div><div class="stat"><strong id="statBookings">0</strong><span>Demo bookings</span></div></div>
+</section>
+
+<section class="screen" id="explore">
+  <div class="section-head"><div><div class="eyebrow">Discover</div><h2>Explore events</h2><p class="muted">Find something happening around you.</p></div></div>
+  <div class="filters"><input id="searchEvents" placeholder="Search events..."><select id="filterCategory"><option value="">All categories</option><option>Gaming</option><option>Music</option><option>Sports</option><option>Community</option><option>Education</option><option>Other</option></select><select id="filterCounty"><option value="">All counties</option></select><select id="filterPrice"><option value="">Any price</option><option value="free">Free only</option><option value="paid">Paid</option></select></div>
+  <div class="grid" id="allEvents"></div>
+</section>
+
+<section class="screen" id="create">
+  <div class="section-head"><div><div class="eyebrow">Host an experience</div><h2>Create an event</h2><p class="muted">Publish a demo event to the local EVENTSPOT feed.</p></div></div>
+  <form class="panel" id="eventForm">
+    <div class="formgrid">
+      <div class="field wide"><label for="eventName">Event name *</label><input id="eventName" maxlength="70" required placeholder="e.g. Weekend CODM Scrims"></div>
+      <div class="field"><label for="eventCategory">Category</label><select id="eventCategory"><option>Gaming</option><option>Music</option><option>Sports</option><option>Community</option><option>Education</option><option>Other</option></select></div>
+      <div class="field"><label for="eventDate">Date</label><input id="eventDate" type="date" required></div>
+      <div class="field"><label for="eventLocation">Venue / online</label><input id="eventLocation" placeholder="e.g. Online or Nairobi"></div>
+      <div class="field"><label for="eventCounty">County</label><select id="eventCounty"></select></div>
+      <div class="field"><label for="eventPrice">Regular ticket price (KSh)</label><input id="eventPrice" type="number" min="0" max="1000000" value="0"></div>
+      <div class="field"><label for="eventVip">VIP ticket price (KSh)</label><input id="eventVip" type="number" min="0" max="1000000" value="0"></div>
+      <div class="field wide"><label for="eventDescription">Description</label><textarea id="eventDescription" maxlength="500" placeholder="Tell people what the event is about..."></textarea></div>
+    </div>
+    <button class="btn gold" type="submit">Publish demo event</button>
+  </form>
+</section>
+
+<section class="screen" id="gaming">
+  <div class="section-head"><div><div class="eyebrow">Play together</div><h2>Gaming rooms</h2><p class="muted">Join a community room or publish your own room details.</p></div><button class="btn gold" id="openRoomForm">＋ Host a room</button></div>
+  <div class="grid" id="roomsList"></div>
+  <div class="panel hidden" id="roomFormPanel" style="margin-top:18px">
+    <h3>Host a gaming room</h3>
+    <form id="roomForm">
+      <div class="formgrid">
+        <div class="field"><label for="roomGame">Game</label><select id="roomGame"><option>Call of Duty Mobile</option><option>PUBG Mobile</option><option>Free Fire</option><option>Other</option></select></div>
+        <div class="field"><label for="roomTitle">Room title *</label><input id="roomTitle" required maxlength="55" placeholder="Friday night scrims"></div>
+        <div class="field"><label for="roomId">Room ID *</label><input id="roomId" required maxlength="30" placeholder="Enter room ID"></div>
+        <div class="field"><label for="roomPass">Room password</label><input id="roomPass" maxlength="30" placeholder="Optional"></div>
+        <div class="field"><label for="roomFee">Entry price (KSh)</label><input id="roomFee" type="number" min="0" max="100000" value="0"></div>
+        <div class="field"><label for="roomReward">Reward description</label><input id="roomReward" maxlength="100" placeholder="e.g. Winner gets KSh 500"></div>
+      </div>
+      <p class="smallmuted">Demo room details are visible to visitors. Do not use personal account passwords.</p>
+      <button class="btn gold">Publish room</button><button class="btn ghost" type="button" id="cancelRoom">Cancel</button>
+    </form>
+  </div>
+</section>
+
+<section class="screen" id="community">
+  <div class="section-head"><div><div class="eyebrow">The community</div><h2>Community feed</h2><p class="muted">Share updates with other EVENTSPOT visitors.</p></div></div>
+  <form class="panel" id="postForm"><div class="field"><label for="postText">Write a post</label><textarea id="postText" maxlength="500" placeholder="What's happening?"></textarea></div><button class="btn gold">Publish post</button></form>
+  <div class="panel" id="postsList" style="margin-top:16px"></div>
+</section>
+
+<section class="screen" id="saved">
+  <div class="section-head"><div><div class="eyebrow">Your collection</div><h2>Saved events</h2></div></div>
+  <div class="grid" id="savedEvents"></div>
+</section>
+
+<section class="screen" id="tickets">
+  <div class="section-head"><div><div class="eyebrow">Your bookings</div><h2>My tickets</h2><p class="muted">QR codes below are demo references, not valid admission passes.</p></div></div>
+  <div id="ticketList"></div>
+</section>
+
+<section class="screen" id="premium">
+  <div class="section-head"><div><div class="eyebrow">Upgrade your experience</div><h2>EVENTSPOT Premium</h2></div></div>
+  <div class="panel">
+    <div class="eyebrow">Premium preview</div><h1 style="font-size:38px;color:var(--gold2)">More ways to stand out.</h1>
+    <p class="muted">A preview of possible future benefits. This demo does not charge money or activate a real subscription.</p>
+    <ul><li>Featured event placement</li><li>Premium profile badge</li><li>Extra event insights</li><li>Priority community visibility</li></ul>
+    <button class="btn gold" id="premiumBtn">Preview Premium activation</button><p class="smallmuted" id="premiumStatus"></p>
+  </div>
+</section>
+
+<section class="screen" id="account">
+  <div class="section-head"><div><div class="eyebrow">Your profile</div><h2>Account</h2><p class="muted">Create a local demo profile. No password or real authentication is used.</p></div></div>
+  <div class="panel" id="accountPanel">
+    <form id="profileForm">
+      <div class="field"><label for="profileName">Display name</label><input id="profileName" maxlength="24" placeholder="Your display name" required></div>
+      <div class="field"><label for="profileEmail">Email address</label><input id="profileEmail" type="email" placeholder="name@example.com" required></div>
+      <button class="btn gold">Save demo profile</button>
+    </form>
+    <div id="profileDetails" class="hidden"></div>
+  </div>
+</section>
+
+<section class="screen" id="admin">
+  <div class="section-head"><div><div class="eyebrow">Management preview</div><h2>Admin dashboard</h2><p class="muted">This is a local preview, not a secure admin system.</p></div></div>
+  <div class="demo-banner">Admin controls are simulated in this prototype. A real admin dashboard must use server-side permissions before launch.</div>
+  <div class="stats" style="margin-top:16px"><div class="stat"><strong id="adminEvents">0</strong><span>Total events</span></div><div class="stat"><strong id="adminRooms">0</strong><span>Total rooms</span></div><div class="stat"><strong id="adminPosts">0</strong><span>Community posts</span></div></div>
+  <div class="panel" style="margin-top:16px"><h3>Recent demo activity</h3><div id="adminActivity" class="muted">No activity yet.</div><button class="btn danger small" id="resetDemo" style="margin-top:15px">Reset demo data</button></div>
+</section>
+</main>
+</div>
+<div class="footer">EVENTSPOT © 2026 · Demo environment · Not a real ticketing or payment service</div>
+</div>
+
+<div class="modalback" id="bookingModal" role="dialog" aria-modal="true" aria-labelledby="bookingTitle">
+  <div class="modal">
+    <div class="modalhead"><h2 id="bookingTitle">Book an event</h2><button class="close" id="closeBooking" aria-label="Close">×</button></div>
+    <p id="bookingEvent" class="muted"></p>
+    <form id="bookingForm">
+      <div class="field"><label for="bookingType">Ticket type</label><select id="bookingType"><option value="regular">Regular</option><option value="vip">VIP</option></select></div>
+      <div class="field"><label for="bookingQty">Quantity</label><input id="bookingQty" type="number" min="1" max="10" value="1"></div>
+      <div class="ticket"><div class="smallmuted">DEMO TOTAL</div><div class="price" style="font-size:24px" id="bookingTotal">KSh 0</div></div>
+      <p class="smallmuted">No payment will be taken. This creates a local demo booking only.</p>
+      <button class="btn gold" type="submit">Create demo ticket</button>
+    </form>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+"use strict";
+(()=>{
+const $=id=>document.getElementById(id);
+const KEY="eventspot_demo_v1_";
+const counties=["Baringo","Bomet","Bungoma","Busia","Elgeyo-Marakwet","Embu","Garissa","Homa Bay","Isiolo","Kajiado","Kakamega","Kericho","Kiambu","Kilifi","Kirinyaga","Kisii","Kisumu","Kitui","Kwale","Laikipia","Lamu","Machakos","Makueni","Mandera","Marsabit","Meru","Migori","Mombasa","Murang'a","Nairobi","Nakuru","Nandi","Narok","Nyamira","Nyandarua","Nyeri","Samburu","Siaya","Taita-Taveta","Tana River","Tharaka-Nithi","Trans Nzoia","Turkana","Uasin Gishu","Vihiga","Wajir","West Pokot"];
+const seedEvents=[
+{id:101,name:"Community CODM Scrims",category:"Gaming",location:"Online",county:"Nairobi",date:"2027-01-10",price:0,vip:0,description:"Friendly community Call of Duty Mobile scrims. Join the lobby and meet other players.",host:"EVENTSPOT"},
+{id:102,name:"Nairobi Community Festival",category:"Community",location:"Nairobi",county:"Nairobi",date:"2027-01-17",price:300,vip:700,d
