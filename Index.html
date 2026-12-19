@@ -47,8 +47,7 @@
 <div class="modal" id="bookingModal"><div class="modalbox"><button class="close" id="closeModal">×</button><h2 id="bookingTitle">Book event</h2><p class="muted" id="bookingInfo"></p><form id="bookingForm"><input type="hidden" id="bookingEventId"><div class="field"><label>Ticket type</label><select id="ticketType"><option value="regular">Regular</option><option value="vip">VIP</option></select></div><div class="field"><label>Quantity</label><input id="ticketQty" type="number" min="1" max="10" value="1"></div><p class="price" id="bookingTotal">Total: KSh 0</p><button class="btn">Confirm demo booking</button></form><p class="hint">This does not take payment or create a verified admission ticket.</p></div></div>
 <div class="toast" id="toast"></div>
 <script>
-(()=>{
-"use strict";
+(()=>{"use strict";
 const KEY="eventspot_demo_v1";
 const counties=["Nairobi","Kajiado","Kiambu","Machakos","Mombasa","Nakuru","Kisumu","Uasin Gishu","Nyeri","Meru","Other"];
 const seed={
